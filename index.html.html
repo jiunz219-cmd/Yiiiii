@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>府城甜時光 · Tainan Sweet Time | 台南特色甜點散步圖鑑</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif TC & Noto Sans TC & Cormorant Garamond -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 自訂 Tailwind 設定與台南老宅復古色票 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            400: '#C25E4E',
+                            500: '#A84A3A', // 台南老宅紅磚色
+                            600: '#8C3B2D',
+                            700: '#6E2D22',
+                        },
+                        rice: {
+                            50: '#FDFBF7',
+                            100: '#FAF5EF', // 暖米色背景
+                            200: '#F1E6D8',
+                            300: '#E2D0B9',
+                        },
+                        wood: {
+                            700: '#563D32',
+                            800: '#3B2820', // 木質深棕文字
+                            900: '#261913',
+                        },
+                        caramel: {
+                            400: '#D99E62',
+                            500: '#C88A4B', // 焦糖金點綴
+                            600: '#A66E35',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        english: ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂細微老宅紙張紋理與捲軸美化 */
+        .bg-paper-pattern {
+            background-image: radial-gradient(#C88A4B 0.5px, transparent 0.5px), radial-gradient(#A84A3A 0.5px, #FAF5EF 0.5px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+        /* 隱藏水平捲動條但保留滑動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-rice-100 text-wood-800 font-sans antialiased selection:bg-brick-500 selection:text-white">
+
+    <!-- ==================== 1. 頂部導覽列 (Navbar) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-rice-100/95 backdrop-blur-md border-b border-rice-300/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 品牌標誌 -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-brick-500 text-rice-50 flex items-center justify-center shadow-md group-hover:bg-brick-600 transition-all rotate-3 group-hover:rotate-0">
+                        <!-- 精緻老宅窗花/碗公 SVG 圖示 -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M4 11h16a1 1 0 0 1 1 1v.5a7.5 7.5 0 0 1-7.5 7.5h-3A7.5 7.5 0 0 1 3 12.5V12a1 1 0 0 1 1-1Z"/>
+                            <path d="M8 20h8M9 7c0-1.5 1.5-2 1.5-3.5M14 7c0-1.5 1.5-2 1.5-3.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-wider text-wood-900 block leading-none">府城甜時光</span>
+                        <span class="font-english italic text-xs text-brick-500 tracking-widest block mt-0.5">Tainan Sweet Time</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版導覽連結與互動按鈕 -->
+                <nav class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="#catalog" class="text-wood-800 hover:text-brick-500 font-medium transition-colors py-2">經典甜品</a>
+                    <a href="#routes" class="text-wood-800 hover:text-brick-500 font-medium transition-colors py-2">散步地圖</a>
+                    <a href="#story" class="text-wood-800 hover:text-brick-500 font-medium transition-colors py-2">老宅故事</a>
+                    <a href="#notes" class="text-wood-800 hover:text-brick-500 font-medium transition-colors py-2">美食筆記</a>
+                    
+                    <!-- 隨機抽一款台南甜按鈕 -->
+                    <button id="random-dessert-btn" type="button" class="px-4 py-2.5 rounded-full bg-caramel-500 hover:bg-caramel-600 text-white text-sm font-medium transition-all shadow-sm hover:shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-dice"></i>
+                        <span>隨機抽一款台南甜</span>
+                    </button>
+
+                    <!-- 口袋清單按鈕 -->
+                    <button id="open-drawer-btn" type="button" class="relative p-2.5 rounded-full bg-rice-200 hover:bg-brick-500 text-wood-800 hover:text-white transition-colors" aria-label="開啟我的甜點口袋清單">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span id="pocket-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brick-500 text-white text-[11px] font-bold flex items-center justify-center border-2 border-rice-100">0</span>
+                    </button>
+                </nav>
+
+                <!-- 手機版右側按鈕群 -->
+                <div class="md:hidden flex items-center space-x-2">
+                    <button id="mobile-random-btn" type="button" aria-label="隨機抽甜點" class="p-2.5 rounded-xl bg-caramel-500 text-white text-sm shadow-sm">
+                        <i class="fa-solid fa-dice"></i>
+                    </button>
+                    <button id="mobile-drawer-btn" type="button" aria-label="口袋清單" class="relative p-2.5 rounded-xl bg-rice-200 text-wood-800">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span id="mobile-pocket-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-brick-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-2.5 rounded-xl text-wood-800 hover:bg-rice-200 focus:outline-none">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-rice-50 border-b border-rice-300 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#catalog" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-wood-800 hover:bg-rice-200/70">經典甜品圖鑑</a>
+            <a href="#routes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-wood-800 hover:bg-rice-200/70">台南散步甜食路線</a>
+            <a href="#story" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-wood-800 hover:bg-rice-200/70">老宅故事與全糖哲學</a>
+            <a href="#notes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-wood-800 hover:bg-rice-200/70">旅人美食筆記</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. Hero 視覺區 ==================== -->
+    <section id="hero" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-gradient-to-b from-rice-200/60 via-rice-100 to-rice-100">
+        <!-- 復古紅磚幾何裝飾 -->
+        <div class="absolute top-24 right-[-8%] w-80 h-80 rounded-full bg-brick-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-8 left-[-6%] w-72 h-72 rounded-full bg-caramel-500/15 blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- 左側主文案 -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brick-500/10 border border-brick-500/20 text-brick-600 text-sm font-medium">
+                        <i class="fa-solid fa-torii-gate text-brick-500"></i>
+                        <span>全糖城市的日常浪漫 · 府城慢食散策</span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-wood-900 leading-[1.2] tracking-tight">
+                        在台南的紅磚巷弄裡，<br>遇見一碗<span class="text-brick-500 underline decoration-caramel-400/60 decoration-4 underline-offset-8">溫柔的甜</span>
+                    </h1>
+                    <p class="text-wood-700 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal">
+                        從清晨安平市場的手沖傳統豆花、百年老店古法熬煮的冬瓜茶凍，到隱身中西區老宅的靜岡抹茶千層。在台南，「甜」不只是味覺的享受，更是款待遠道而來旅人的熱情心意。
+                    </p>
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brick-500 hover:bg-brick-600 text-white font-medium text-lg shadow-lg shadow-brick-500/25 hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2">
+                            <span>探索府城甜品</span>
+                            <i class="fa-solid fa-compass text-base"></i>
+                        </a>
+                        <a href="#routes" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-rice-50 hover:bg-white text-wood-800 border border-rice-300 font-medium text-lg transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-map-location-dot text-caramel-500"></i>
+                            <span>查看散步地圖</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側復古插畫與老宅甜點拼貼卡片 (完全內建精緻 SVG 與可靠圖片) -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- 主卡片容器 -->
+                        <div class="rounded-3xl bg-rice-50 p-5 shadow-2xl border-2 border-rice-300 relative overflow-hidden">
+                            <!-- 老宅紅磚頂部裝飾條 -->
+                            <div class="flex items-center justify-between border-b border-rice-200 pb-3 mb-4">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-3 h-3 rounded-full bg-brick-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-caramel-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-wood-700"></span>
+                                </div>
+                                <span class="font-serif text-xs tracking-widest text-wood-700">TAINAN · 府城味覺檔案</span>
+                            </div>
+
+                            <!-- 內嵌高質感台南甜點插畫主視覺 -->
+                            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#F6E6D4] via-[#EBD3B8] to-[#DFC09F] aspect-[4/3] relative flex items-center justify-center p-6">
+                                <!-- 精緻 SVG：府城焦糖布丁與老宅窗花 -->
+                                <svg class="w-full h-full drop-shadow-md" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- 背景太陽與紅磚拱門意象 -->
+                                    <circle cx="245" cy="58" r="32" fill="#A84A3A" fill-opacity="0.16"/>
+                                    <path d="M40 210V110C40 65 80 35 160 35C240 35 280 65 280 110V210" stroke="#A84A3A" stroke-width="2" stroke-dasharray="6 6" stroke-opacity="0.35"/>
+                                    <!-- 復古瓷盤 -->
+                                    <ellipse cx="160" cy="182" rx="108" ry="24" fill="#FDFBF7" stroke="#C88A4B" stroke-width="2.5"/>
+                                    <ellipse cx="160" cy="180" rx="82" ry="15" stroke="#E2D0B9" stroke-width="1.5"/>
+                                    <!-- 焦糖液流淌 -->
+                                    <path d="M98 175C108 186 212 186 222 175C216 168 104 168 98 175Z" fill="#7A361B"/>
+                                    <!-- 布丁本體 -->
+                                    <path d="M114 114L102 172C102 179 218 179 218 172L206 114H114Z" fill="#F4C975"/>
+                                    <!-- 布丁頂層深色焦糖帽 -->
+                                    <path d="M114 114C114 106 206 106 206 114L209 128C198 134 192 124 182 129C172 134 166 125 156 130C146 135 138 125 128 130C120 134 115 127 111 128L114 114Z" fill="#6E2D22"/>
+                                    <!-- 頂部鮮奶油與櫻桃裝飾 -->
+                                    <path d="M146 107C146 99 174 99 174 107C174 111 146 111 146 107Z" fill="#FFFDF9"/>
+                                    <circle cx="160" cy="95" r="8" fill="#A84A3A"/>
+                                    <path d="M160 87C162 80 168 77 173 78" stroke="#3B2820" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- 復古金屬湯匙 -->
+                                    <path d="M225 148L268 125" stroke="#8C6239" stroke-width="4" stroke-linecap="round"/>
+                                    <ellipse cx="218" cy="151" rx="14" ry="7" transform="rotate(-25 218 151)" fill="#C88A4B"/>
+                                </svg>
+
+                                <div class="absolute bottom-3 left-3 right-3 bg-wood-900/80 backdrop-blur-sm text-rice-50 px-4 py-2.5 rounded-xl flex items-center justify-between">
+                                    <div>
+                                        <p class="text-[11px] text-caramel-400">經典必吃 · 府城代表</p>
+                                        <p class="font-serif text-sm font-bold">古早味焦糖烤布丁 & 傳統豆花</p>
+                                    </div>
+                                    <span class="text-xs px-2.5 py-1 rounded-lg bg-brick-500 text-white font-medium">全糖浪漫</span>
+                                </div>
+                            </div>
+
+                            <!-- 底部數據亮點 -->
+                            <div class="grid grid-cols-3 gap-2 pt-4 text-center">
+                                <div class="p-2 rounded-xl bg-rice-100">
+                                    <p class="font-serif text-lg font-bold text-brick-500">8 款</p>
+                                    <p class="text-xs text-wood-700">經典府城甜品</p>
+                                </div>
+                                <div class="p-2 rounded-xl bg-rice-100">
+                                    <p class="font-serif text-lg font-bold text-caramel-600">3 大</p>
+                                    <p class="text-xs text-wood-700">老街散步路線</p>
+                                </div>
+                                <div class="p-2 rounded-xl bg-rice-100">
+                                    <p class="font-serif text-lg font-bold text-wood-800">100%</p>
+                                    <p class="text-xs text-wood-700">台南人情甜度</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. 台南特色甜點圖鑑 (搜尋 + 分類篩選) ==================== -->
+    <section id="catalog" class="py-20 md:py-28 bg-rice-50 border-t border-rice-300/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 區塊標題 -->
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                <span class="font-english italic text-brick-500 text-lg tracking-widest">Tainan Dessert Atlas</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900">台南特色甜點圖鑑</h2>
+                <p class="text-wood-700 text-base sm:text-lg">
+                    收錄府城街頭巷尾最具代表性的 8 款甜品，點擊卡片可閱讀歷史小故事並加入旅遊口袋清單。
+                </p>
+            </div>
+
+            <!-- 搜尋框與分類篩選列 -->
+            <div class="bg-rice-100 p-4 sm:p-6 rounded-3xl border border-rice-300 mb-10 space-y-4 shadow-sm">
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                    <!-- 分類標籤按鈕群 -->
+                    <div id="filter-buttons" class="flex flex-wrap justify-center md:justify-start gap-2 w-full md:w-auto">
+                        <button data-category="all" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-brick-500 text-white shadow-sm">
+                            全部 (8)
+                        </button>
+                        <button data-category="傳統古早味" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-rice-50 text-wood-800 border border-rice-300 hover:bg-rice-200">
+                            傳統古早味
+                        </button>
+                        <button data-category="老宅午茶" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-rice-50 text-wood-800 border border-rice-300 hover:bg-rice-200">
+                            老宅午茶
+                        </button>
+                        <button data-category="沁涼冰品" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-rice-50 text-wood-800 border border-rice-300 hover:bg-rice-200">
+                            沁涼冰品
+                        </button>
+                        <button data-category="伴手禮點心" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-rice-50 text-wood-800 border border-rice-300 hover:bg-rice-200">
+                            伴手禮點心
+                        </button>
+                    </div>
+
+                    <!-- 即時關鍵字搜尋框 -->
+                    <div class="relative w-full md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-wood-700/60 text-sm"></i>
+                        <input 
+                            id="search-input" 
+                            type="text" 
+                            placeholder="搜尋甜點名稱、區域或風味..." 
+                            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-rice-50 border border-rice-300 text-sm text-wood-800 placeholder-wood-700/50 focus:outline-none focus:border-brick-500 focus:ring-2 focus:ring-brick-500/20 transition-all"
+                        >
+                        <button id="clear-search-btn" type="button" aria-label="清除搜尋" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-wood-700/60 hover:text-brick-500">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 甜點卡片網格 (JS 動態渲染) -->
+            <div id="dessert-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 動態卡片內容 -->
+            </div>
+
+            <!-- 查無資料時的友善提示 -->
+            <div id="empty-state" class="hidden text-center py-16 bg-rice-100 rounded-3xl border border-dashed border-rice-300">
+                <i class="fa-solid fa-bowl-rice text-4xl text-caramel-500 mb-3"></i>
+                <p class="font-serif text-xl font-bold text-wood-900">找不到符合條件的府城甜品</p>
+                <p class="text-sm text-wood-700 mt-1">試試看搜尋「安平」、「抹茶」、「豆花」或切換其他分類吧！</p>
+                <button id="reset-filter-btn" type="button" class="mt-4 px-5 py-2 rounded-xl bg-brick-500 text-white text-sm font-medium hover:bg-brick-600 transition-colors">
+                    顯示全部甜點
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 台南散步甜食路線 (互動式區域推薦) ==================== -->
+    <section id="routes" class="py-20 md:py-28 bg-rice-100 border-t border-rice-300/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="font-english italic text-brick-500 text-lg tracking-widest">Sweet Walking Routes</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900">台南散步甜食路線</h2>
+                <p class="text-wood-700 text-base sm:text-lg">
+                    用雙腳丈量老城區的溫度，跟著在地人最愛的三大散步動線，一路從街頭甜到巷尾。
+                </p>
+            </div>
+
+            <!-- 三大區域切換頁籤 -->
+            <div class="flex flex-col sm:flex-row justify-center gap-3 mb-10" role="tablist">
+                <button data-route="zhongxi" class="route-tab active px-6 py-3.5 rounded-2xl font-serif font-bold text-base transition-all bg-brick-500 text-white shadow-md flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-shop"></i>
+                    <span>中西區・國華街與正興街</span>
+                </button>
+                <button data-route="anping" class="route-tab px-6 py-3.5 rounded-2xl font-serif font-bold text-base transition-all bg-rice-50 text-wood-800 border border-rice-300 hover:bg-rice-200 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-water"></i>
+                    <span>安平區・老街與運河畔</span>
+                </button>
+                <button data-route="chihkan" class="route-tab px-6 py-3.5 rounded-2xl font-serif font-bold text-base transition-all bg-rice-50 text-wood-800 border border-rice-300 hover:bg-rice-200 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-lantern"></i>
+                    <span>赤崁樓・神農街老宅群</span>
+                </button>
+            </div>
+
+            <!-- 路線內容展示面板 (由 JS 動態更新) -->
+            <div id="route-content-panel" class="bg-rice-50 rounded-3xl p-6 sm:p-10 border border-rice-300 shadow-lg">
+                <!-- 動態注入路線詳情 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. 老宅故事與美食筆記 ==================== -->
+    <section id="story" class="py-20 bg-wood-900 text-rice-100 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="font-english italic text-caramel-400 text-lg tracking-widest">Why Tainan Is Sweet</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-snug">
+                        為什麼台南的食物總是帶點甜？<br>一段關於蔗糖與富足的歷史
+                    </h2>
+                    <p class="text-rice-200/85 leading-relaxed text-base sm:text-lg">
+                        早在十七世紀荷蘭與明鄭時期，台南便是台灣最重要的蔗糖生產與出口重鎮。在物資匱乏的年代，糖是極為珍貴的食材；家中有喜事或招待貴客時，總會大方地加入糖來展現主人的誠意與富足。
+                    </p>
+                    <p class="text-rice-200/85 leading-relaxed text-base sm:text-lg">
+                        這份「用甜味款待人」的文化延續至今，不僅成就了舉世聞名的台南全糖城市美名，更讓老屋裡的新生代甜點師傅們，揉合傳統古早味與法式、日式工藝，創造出獨一無二的府城甜食風景。
+                    </p>
+                </div>
+
+                <!-- 旅人美食筆記卡片 -->
+                <div id="notes" class="lg:col-span-6 space-y-4">
+                    <div class="bg-wood-800/90 border border-caramel-500/30 p-6 rounded-3xl space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-caramel-500/20 text-caramel-400 flex items-center justify-center">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-white">府城吃甜小筆記</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm sm:text-base text-rice-200/90">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-caramel-400 font-bold">01.</span>
+                                <span><strong>早起吃傳統、午後鑽老宅：</strong>豆花、狀元糕與煎餅多在上午至午後出爐，建議早點造訪；老宅千層與冰品則最適合午後避暑享用。</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-caramel-400 font-bold">02.</span>
+                                <span><strong>搭配無糖台灣茶最對味：</strong>品嚐濃郁的焦糖布丁或椪餅時，配上一杯台南老茶行的冷泡烏龍或青草茶，更能襯托甜味的層次。</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-caramel-400 font-bold">03.</span>
+                                <span><strong>善用口袋清單規劃路線：</strong>點擊本頁甜點卡片旁的書籤按鈕，即可建立專屬您的台南甜點地圖，支援隨時查看！</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. 頁尾 (Footer) ==================== -->
+    <footer class="bg-wood-900 text-rice-200/80 border-t border-rice-300/15 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left space-y-1">
+                    <p class="font-serif text-lg font-bold text-white">府城甜時光 · 為熱愛台南甜點的旅人打造</p>
+                    <p class="text-xs text-rice-200/60">Tainan Sweet Time — 探索紅磚巷弄裡的每一份甘甜記憶</p>
+                </div>
+
+                <!-- GitHub Pages 部署提示小卡 -->
+                <div class="bg-wood-800 px-4 py-3 rounded-2xl border border-rice-300/15 text-xs text-rice-200/80 max-w-md">
+                    <p class="font-medium text-caramel-400 mb-1 flex items-center gap-1.5">
+                        <i class="fa-brands fa-github"></i> GitHub Pages 快速部署提示
+                    </p>
+                    <p>將本頁面儲存為 <code class="bg-wood-900 px-1.5 py-0.5 rounded text-rice-100">index.html</code> 上傳至 GitHub 公開儲存庫，於 Settings &gt; Pages 啟用即可免費上線！</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 甜點詳細介紹彈出視窗 (Modal) ==================== -->
+    <div id="dessert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-wood-900/70 backdrop-blur-sm opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
+        <div id="modal-panel" class="bg-rice-50 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-rice-300 transform scale-95 transition-transform duration-300 relative">
+            <!-- 關閉按鈕 -->
+            <button id="close-modal-btn" type="button" aria-label="關閉視窗" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-rice-100/95 hover:bg-brick-500 text-wood-800 hover:text-white flex items-center justify-center shadow-md transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="p-6 sm:p-8 clear-both space-y-6">
+                <!-- 頂部視覺插畫與基本標籤 -->
+                <div class="flex flex-col sm:flex-row gap-6 items-center">
+                    <div id="modal-art-box" class="w-full sm:w-44 h-44 rounded-2xl flex-shrink-0 flex items-center justify-center p-4 shadow-inner">
+                        <!-- 動態注入 SVG 插畫 -->
+                    </div>
+                    <div class="space-y-2 text-center sm:text-left flex-1">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                            <span id="modal-category" class="px-3 py-1 rounded-full bg-brick-500 text-white text-xs font-medium"></span>
+                            <span id="modal-district" class="px-3 py-1 rounded-full bg-rice-200 text-wood-800 text-xs font-medium flex items-center gap-1">
+                                <i class="fa-solid fa-location-dot text-brick-500"></i>
+                                <span id="modal-district-text"></span>
+                            </span>
+                        </div>
+                        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-wood-900"></h3>
+                        <p id="modal-flavor" class="text-sm font-medium text-caramel-600"></p>
+                        <p id="modal-sweetness" class="text-xs text-wood-700 bg-rice-200/60 inline-block px-3 py-1 rounded-lg"></p>
+                    </div>
+                </div>
+
+                <!-- 歷史小故事與推薦吃法 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-rice-100 p-5 rounded-2xl border border-rice-300/80 space-y-2">
+                        <h4 class="font-serif font-bold text-brick-600 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> 歷史小故事
+                        </h4>
+                        <p id="modal-history" class="text-sm text-wood-800/90 leading-relaxed"></p>
+                    </div>
+                    <div class="bg-rice-100 p-5 rounded-2xl border border-rice-300/80 space-y-2">
+                        <h4 class="font-serif font-bold text-caramel-600 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-utensils"></i> 在地推薦吃法
+                        </h4>
+                        <p id="modal-how-to-eat" class="text-sm text-wood-800/90 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- 代表出沒區域與收藏按鈕 -->
+                <div class="pt-4 border-t border-rice-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <span class="text-xs text-wood-700 block">代表出沒區域</span>
+                        <span id="modal-spots" class="font-serif font-bold text-wood-900 text-sm"></span>
+                    </div>
+                    <button id="modal-collect-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-brick-500 hover:bg-brick-600 text-white font-medium text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span id="modal-collect-text">收藏到我的台南甜點清單</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 我的台南甜點口袋清單 (側邊抽屜 Drawer) ==================== -->
+    <div id="pocket-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <!-- 遮罩背景 -->
+        <div id="drawer-backdrop" class="fixed inset-0 bg-wood-900/60 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+        
+        <!-- 右側滑出面板 -->
+        <div id="drawer-panel" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-rice-50 shadow-2xl border-l border-rice-300 transform translate-x-full transition-transform duration-300 flex flex-col">
+            <!-- 抽屜標題列 -->
+            <div class="p-6 bg-rice-100 border-b border-rice-300 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-brick-500 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-wood-900">我的台南甜點清單</h3>
+                        <p class="text-xs text-wood-700">自動儲存在您的瀏覽器，旅遊打卡不遺漏</p>
+                    </div>
+                </div>
+                <button id="close-drawer-btn" type="button" aria-label="關閉清單" class="w-9 h-9 rounded-full bg-rice-200 hover:bg-brick-500 text-wood-800 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 清單內容區 -->
+            <div id="pocket-list-container" class="flex-1 overflow-y-auto p-6 space-y-3">
+                <!-- 由 JS 動態渲染收藏項目 -->
+            </div>
+
+            <!-- 底部操作列 -->
+            <div class="p-5 bg-rice-100 border-t border-rice-300 flex items-center justify-between gap-3">
+                <span class="text-xs text-wood-700">已收藏 <strong id="drawer-count" class="text-brick-600 text-sm">0</strong> 項甜品</span>
+                <button id="clear-pocket-btn" type="button" class="px-4 py-2 rounded-xl bg-rice-200 hover:bg-brick-500 text-wood-800 hover:text-white text-xs font-medium transition-colors">
+                    <i class="fa-solid fa-trash-can mr-1"></i> 清空清單
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 提示訊息吐司 (Toast Notification) ==================== -->
+    <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center space-x-2 px-5 py-3 rounded-full bg-wood-900 text-rice-50 text-sm font-medium shadow-xl border border-caramel-500/40">
+        <i class="fa-solid fa-circle-check text-caramel-400"></i>
+        <span id="toast-text">已加入口袋清單</span>
+    </div>
+
+    <!-- ==================== JavaScript 完整互動邏輯 ==================== -->
+    <script>
+        // 1. 台南 8 款經典甜點資料庫 (內建精緻 SVG 插畫與完整文案)
+        const tainanDesserts = [
+            {
+                id: 'anping-douhua',
+                name: '安平傳統豆花',
+                category: '傳統古早味',
+                secondaryCategory: '沁涼冰品',
+                district: '安平區',
+                sweetness: '微甜 ★★★☆☆',
+                flavor: '濃郁非基改黃豆香 × 熬煮黑糖水 × 綿密紅豆',
+                bgGradient: 'from-[#F7E8D0] to-[#E8CFA6]',
+                spots: '安平古堡周邊、安北路老街',
+                history: '安平豆花起源於 1970 年代，創辦人推著手推車沿街叫賣，堅持採用非基因改造黃豆與古法鹽滷沖製，不加石膏粉，造就入口即化、豆香純粹的府城經典。',
+                howToEat: '推薦點「紅豆豆花加檸檬汁」！微酸的新鮮檸檬汁能瞬間提升黑糖水的清甜層次，夏天吃起來格外消暑順口。',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <path d="M20 58h80a4 4 0 0 1 4 4v2c0 22-18 40-40 40H56c-22 0-40-18-40-40v-2a4 4 0 0 1 4-4Z" fill="#FDFBF7" stroke="#A84A3A" stroke-width="3"/>
+                        <path d="M26 58c0-8 15-14 34-14s34 6 34 14H26Z" fill="#FFFDF9"/>
+                        <circle cx="46" cy="52" r="4" fill="#6E2D22"/><circle cx="56" cy="49" r="4.5" fill="#8C3B2D"/><circle cx="67" cy="53" r="4" fill="#6E2D22"/><circle cx="75" cy="50" r="3.5" fill="#8C3B2D"/>
+                        <path d="M35 104h50" stroke="#C88A4B" stroke-width="3" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'fucheng-pudding',
+                name: '府城焦糖烤布丁',
+                category: '傳統古早味',
+                secondaryCategory: '老宅午茶',
+                district: '中西區',
+                sweetness: '台南標準甜 ★★★★☆',
+                flavor: '濃醇土雞蛋香 × 微苦手煮焦糖液',
+                bgGradient: 'from-[#F6DFC0] to-[#E5B880]',
+                spots: '中西區銀波茶座、新美街、赤崁樓周邊',
+                history: '日治時期由日本師傅將西式烤布丁技術傳入台南，在地職人改良為不加一滴水、以純鮮奶與大量雞蛋慢火烘烤的配方，成為台南人從小到大的下午茶記憶。',
+                howToEat: '將布丁倒扣在復古瓷盤上，讓底部深琥珀色的微苦焦糖液順著滑順蛋體流下，每一匙都要連同焦糖液一起入口。',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <ellipse cx="60" cy="96" rx="44" ry="10" fill="#FDFBF7" stroke="#C88A4B" stroke-width="2.5"/>
+                        <path d="M38 48L32 90c0 4 56 4 56 0L82 48H38Z" fill="#F4C975"/>
+                        <path d="M38 48c0-5 44-5 44 0l2 10c-6 3-10-2-15 1s-9-2-14 1-10-2-15 1l-2-13Z" fill="#6E2D22"/>
+                        <circle cx="60" cy="37" r="5" fill="#A84A3A"/>
+                      </svg>`
+            },
+            {
+                id: 'lili-fruit-ice',
+                name: '莉莉風水果紅豆牛奶冰',
+                category: '沁涼冰品',
+                secondaryCategory: '',
+                district: '中西區',
+                sweetness: '台南全糖 ★★★★★',
+                flavor: '台南愛文芒果 × 關廟鳳梨 × 古早味蜜餞煉乳',
+                bgGradient: 'from-[#FBE4D8] to-[#F2B8A2]',
+                spots: '府前路孔廟商圈、民生路冰果室',
+                history: '台南盛產熱帶水果，戰後興起的「冰果室」不仅是吃冰消暑的場所，更是早期台南年輕人相親約會的浪漫聖地，一盤色彩繽紛的水果冰展現了府城的豐饒物產。',
+                howToEat: '先品嚐當季現切的鮮甜愛文芒果與鳳梨，再將底層淋滿煉乳與糖水的細緻刨冰拌入蜜紅豆與情人果一起享用。',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <path d="M24 68h72l-10 26H34L24 68Z" fill="#FDFBF7" stroke="#A84A3A" stroke-width="2.5"/>
+                        <path d="M28 68c0-22 14-36 32-36s32 14 32 36H28Z" fill="#FFF8EE"/>
+                        <circle cx="48" cy="54" r="9" fill="#F4A236"/><circle cx="72" cy="55" r="9" fill="#E86F52"/><circle cx="60" cy="40" r="8" fill="#D94E4E"/>
+                        <path d="M45 94h30l5 8H40l5-8Z" fill="#C88A4B"/>
+                      </svg>`
+            },
+            {
+                id: 'peng-bing',
+                name: '椪餅（香餅）配龍眼乾煎蛋',
+                category: '傳統古早味',
+                secondaryCategory: '',
+                district: '中西區',
+                sweetness: '甘甜焦香 ★★★★☆',
+                flavor: '酥脆中空麵皮 × 濃郁黑糖內餡 × 麻油薑香',
+                bgGradient: 'from-[#EFE0CE] to-[#D7BA98]',
+                spots: '府前路百年餅舖、神農街傳統糕餅店',
+                history: '椪餅又稱「月內餅」，早期台南婦女坐月子時，因物資不如現代豐富，便將中空的黑糖椪餅敲破打入雞蛋，以黑麻油與老薑慢煎，成為滋補又暖心的府城獨有吃法。',
+                howToEat: '除了直接撥開品嚐酥脆外皮與黑糖香，強烈推薦在老宅咖啡館點一份「麻油龍眼乾煎椪餅」，鹹甜交織令人驚豔！',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <ellipse cx="60" cy="64" rx="42" ry="34" fill="#E3B67D" stroke="#6E2D22" stroke-width="2.5"/>
+                        <ellipse cx="60" cy="58" rx="34" ry="24" fill="#F2CFA0"/>
+                        <circle cx="60" cy="58" r="10" stroke="#A84A3A" stroke-width="2" stroke-dasharray="3 3"/>
+                        <path d="M55 58h10M60 53v10" stroke="#A84A3A" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'zhuangyuan-cake',
+                name: '古早味現蒸狀元糕',
+                category: '傳統古早味',
+                secondaryCategory: '',
+                district: '中西區',
+                sweetness: '微甜溫潤 ★★★☆☆',
+                flavor: '清雅蓬萊米香 × 濃郁花生粉 × 黑芝麻餡',
+                bgGradient: 'from-[#F4ECE1] to-[#DFD0BC]',
+                spots: '國華街、友愛街、赤崁樓周邊小攤',
+                history: '相傳清代一名落魄書生進京趕考時，將米磨粉蒸成狀元帽形狀的糕點沿途販售籌措盤纏，後來高中狀元，這道點心便得名「狀元糕」，象徵步步高升的好兆頭。',
+                howToEat: '一定要趁熱現吃！剛起鍋的米糕軟Q彈牙、米香四溢，搭配裡頭微甜的炒花生粉與芝麻粉，越嚼越香。',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <path d="M36 86l6-34h36l6 34H36Z" fill="#FDFBF7" stroke="#8C6239" stroke-width="2.5"/>
+                        <ellipse cx="60" cy="52" rx="18" ry="6" fill="#C88A4B"/>
+                        <path d="M40 70h40" stroke="#563D32" stroke-width="5"/>
+                        <path d="M48 38c0-5 3-7 3-11M62 36c0-5 3-7 3-11" stroke="#A84A3A" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'oldhouse-matcha',
+                name: '老宅靜岡抹茶千層蛋糕',
+                category: '老宅午茶',
+                secondaryCategory: '',
+                district: '中西區',
+                sweetness: '大人微甜 ★★★☆☆',
+                flavor: '手煎法式薄餅皮 × 小山園抹茶香緹',
+                bgGradient: 'from-[#E3ECD9] to-[#BFD1AE]',
+                spots: '中西區民權路、開山路、新美街老屋',
+                history: '台南擁有全台最密集的清代與日治時期老建築，近年許多年輕甜點師進駐老宅，保留磨石子地板與紅磚牆，將細膩的法式千層工藝融入府城慢活步調。',
+                howToEat: '用叉子從頂層垂直切下，一次品嚐超過 30 層薄餅皮與濃郁微苦抹茶奶油交織的綿密口感，最適合搭配手沖單品咖啡。',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <path d="M26 84L88 46v38H26Z" fill="#6B8E4E" stroke="#3B2820" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M26 74L88 38M26 64L88 30" stroke="#FDFBF7" stroke-width="2.5"/>
+                        <path d="M26 84L88 46L94 52L32 90L26 84Z" fill="#4F6D37"/>
+                      </svg>`
+            },
+            {
+                id: 'wintermelon-jelly',
+                name: '百年冬瓜茶凍與白玉珍珠',
+                category: '沁涼冰品',
+                secondaryCategory: '傳統古早味',
+                district: '中西區',
+                sweetness: '甘醇清甜 ★★★★☆',
+                flavor: '古法炭熬冬瓜露 × 滑嫩茶凍 × Q彈白玉',
+                bgGradient: 'from-[#F5E7CE] to-[#DEC08F]',
+                spots: '永福路武廟前、赤崁樓周邊百年老店',
+                history: '台南冬瓜茶傳承超過百年歷史，遵循古法將新鮮冬瓜削皮切塊後，與二砂糖在大鍋中連續熬煮數小時成冬瓜糖磚，再延伸創作出晶瑩剔透的冬瓜茶凍。',
+                howToEat: '將琥珀色的冬瓜茶凍拌入冰涼冬瓜露與手作白玉珍珠，也可加入少許鮮奶變成「冬瓜鮮奶凍飲」，口感豐富又解膩。',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <rect x="34" y="34" width="52" height="60" rx="8" fill="#FDFBF7" stroke="#A84A3A" stroke-width="2.5"/>
+                        <rect x="38" y="48" width="44" height="42" rx="4" fill="#C88A4B" fill-opacity="0.75"/>
+                        <circle cx="50" cy="80" r="4" fill="#FFFDF9"/><circle cx="62" cy="82" r="4" fill="#FFFDF9"/><circle cx="72" cy="78" r="4" fill="#FFFDF9"/>
+                        <path d="M68 24L56 72" stroke="#6E2D22" stroke-width="3.5" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'liendetang-senbei',
+                name: '手工古早味煎餅 & 土鳳梨酥',
+                category: '伴手禮點心',
+                secondaryCategory: '傳統古早味',
+                district: '北區 / 中西區',
+                sweetness: '香醇微甜 ★★★☆☆',
+                flavor: '濃郁雞蛋奶油香 × 關廟酸甜土鳳梨餡',
+                bgGradient: 'from-[#F5E3C8] to-[#E2C290]',
+                spots: '北區崇安街老巷、中西區伴手禮老舖',
+                history: '藏身台南老巷弄的百年手工煎餅舖，至今仍使用傳統鑄鐵煎餅機逐片手工烘烤，不加一滴水只用純鮮奶與雞蛋調和麵糊，每人每日限量購買，是旅人最珍視的府城伴手禮。',
+                howToEat: '煎餅口感紮實香脆，建議剝成小塊慢慢咀嚼感受濃郁蛋奶香；搭配關廟土鳳梨酥作為辦公室午茶伴手禮最受歡迎。',
+                svg: `<svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+                        <rect x="28" y="38" width="44" height="44" rx="8" transform="rotate(-8 28 38)" fill="#E3B26F" stroke="#6E2D22" stroke-width="2.5"/>
+                        <rect x="46" y="42" width="44" height="44" rx="8" transform="rotate(6 46 42)" fill="#F2C887" stroke="#6E2D22" stroke-width="2.5"/>
+                        <path d="M56 54h24M56 64h24M56 74h24" stroke="#A84A3A" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            }
+        ];
+
+        // 2. 台南三大散步甜食路線資料庫
+        const walkingRoutes = {
+            zhongxi: {
+                title: '中西區・國華街與正興街散步路線',
+                subtitle: '新舊交融的美食一級戰區，轉角就能遇見百年老攤與文青霜淇淋',
+                duration: '建議停留：2.5 ~ 3 小時（步行距離約 1.2 公里）',
+                stops: [
+                    { step: '第一站', name: '國華街三段・古早味現蒸狀元糕', desc: '先來顆剛出爐熱騰騰的花生芝麻狀元糕暖胃，感受傳統米食魅力。' },
+                    { step: '第二站', name: '正興街・老宅霜淇淋與蜷尾家散步', desc: '漫步在充滿設計感的老街巷弄，手拿一支每日限定口味的散步甜食。' },
+                    { step: '第三站', name: '新美街（米街）・老屋抹茶千層午茶', desc: '走進靜謐的百年米街，在紅磚與磨石子老宅裡享受悠閒的午後千層時光。' }
+                ],
+                comboTip: '必吃黃金組合：狀元糕（熱）＋ 莉莉風水果冰（冰）＋ 老宅抹茶千層（午茶）'
+            },
+            anping: {
+                title: '安平區・老街與運河畔散步路線',
+                subtitle: '吹著海風追尋四百年歷史足跡，品嚐最道地的手沖豆花與蜜餞',
+                duration: '建議停留：3 ~ 4 小時（步行距離約 1.8 公里）',
+                stops: [
+                    { step: '第一站', name: '安北路・安平傳統紅豆檸檬豆花', desc: '先到安平品嚐一碗滑嫩豆花，加點新鮮檸檬汁酸甜開胃。' },
+                    { step: '第二站', name: '延平老街・百年老店古早味蜜餞', desc: '穿梭在劍獅守護的紅磚窄巷，挑選化應子、甘草橄欖等懷舊零嘴。' },
+                    { step: '第三站', name: '安平運河畔・夕陽焦糖烤布丁', desc: '傍晚時分沿著運河散步看夕陽，帶顆手工焦糖烤布丁畫下完美句點。' }
+                ],
+                comboTip: '必吃黃金組合：檸檬紅豆豆花 ＋ 傳統蜜餞伴手禮 ＋ 古早味焦糖布丁'
+            },
+            chihkan: {
+                title: '赤崁樓・神農街老宅群散步路線',
+                subtitle: '從白天的古蹟巡禮到夜晚燈籠亮起，感受五條港的復古浪漫',
+                duration: '建議停留：2.5 ~ 3.5 小時（步行距離約 1.4 公里）',
+                stops: [
+                    { step: '第一站', name: '永福路武廟前・百年冬瓜茶凍飲', desc: '參拜完祀典武廟後，來一杯古法熬煮的冬瓜茶凍加白玉珍珠消暑。' },
+                    { step: '第二站', name: '崇安街老巷・手工古早味煎餅', desc: '走訪隱藏在老巷弄裡的鑄鐵煎餅舖，買份濃郁奶蛋香煎餅當伴手禮。' },
+                    { step: '第三站', name: '神農街・老宅燈籠下的麻油煎椪餅', desc: '黃昏燈籠亮起時走進神農街，在老屋裡品嚐熱呼呼的龍眼乾煎椪餅。' }
+                ],
+                comboTip: '必吃黃金組合：百年冬瓜茶凍 ＋ 麻油龍眼乾煎椪餅 ＋ 手工蛋香煎餅'
+            }
+        };
+
+        // 狀態管理
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let activeModalDessert = null;
+        let pocketList = JSON.parse(localStorage.getItem('tainan_sweet_pocket') || '[]');
+
+        // DOM 元素參照
+        const dessertGrid = document.getElementById('dessert-grid');
+        const emptyState = document.getElementById('empty-state');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+        // Modal 元素
+        const modal = document.getElementById('dessert-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalCollectBtn = document.getElementById('modal-collect-btn');
+
+        // Drawer 口袋清單元素
+        const pocketDrawer = document.getElementById('pocket-drawer');
+        const drawerBackdrop = document.getElementById('drawer-backdrop');
+        const drawerPanel = document.getElementById('drawer-panel');
+        const pocketListContainer = document.getElementById('pocket-list-container');
+        const pocketBadge = document.getElementById('pocket-badge');
+        const mobilePocketBadge = document.getElementById('mobile-pocket-badge');
+        const drawerCount = document.getElementById('drawer-count');
+
+        /**
+         * 顯示底部提示吐司 (取代 alert)
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        /**
+         * 渲染甜點卡片網格 (結合分類與關鍵字搜尋)
+         */
+        function renderDessertGrid() {
+            const keyword = currentSearch.trim().toLowerCase();
+            const filtered = tainanDesserts.filter(item => {
+                const matchCategory = currentCategory === 'all' || 
+                                      item.category === currentCategory || 
+                                      item.secondaryCategory === currentCategory;
+                const matchKeyword = !keyword || 
+                                     item.name.toLowerCase().includes(keyword) ||
+                                     item.district.toLowerCase().includes(keyword) ||
+                                     item.flavor.toLowerCase().includes(keyword) ||
+                                     item.category.toLowerCase().includes(keyword);
+                return matchCategory && matchKeyword;
+            });
+
+            dessertGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                dessertGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            dessertGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const isCollected = pocketList.includes(item.id);
+                const card = document.createElement('article');
+                card.className = 'bg-rice-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-rice-300/90 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group cursor-pointer';
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- 頂部漸層與 SVG 插畫區 -->
+                        <div class="relative h-44 bg-gradient-to-br ${item.bgGradient} flex items-center justify-center p-4 overflow-hidden">
+                            <div class="transform group-hover:scale-110 transition-transform duration-500">
+                                ${item.svg}
+                            </div>
+                            <!-- 分類標籤 -->
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-wood-900/80 backdrop-blur-xs text-rice-50 text-xs font-medium">
+                                ${item.category}
+                            </span>
+                            <!-- 快速加入口袋清單書籤按鈕 -->
+                            <button type="button" data-collect-id="${item.id}" aria-label="收藏甜點" class="quick-collect-btn absolute top-3 right-3 w-9 h-9 rounded-full ${isCollected ? 'bg-brick-500 text-white' : 'bg-rice-50/90 text-wood-800 hover:bg-brick-500 hover:text-white'} flex items-center justify-center shadow-sm transition-colors">
+                                <i class="fa-solid fa-bookmark text-xs"></i>
+                            </button>
+                            <!-- 代表區域膠囊 -->
+                            <span class="absolute bottom-2.5 right-3 px-2.5 py-0.5 rounded-lg bg-rice-50/90 text-wood-800 text-[11px] font-medium flex items-center gap-1 shadow-xs">
+                                <i class="fa-solid fa-location-dot text-brick-500"></i> ${item.district}
+                            </span>
+                        </div>
+
+                        <!-- 卡片文字內容區 -->
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="font-serif text-xl font-bold text-wood-900 group-hover:text-brick-500 transition-colors leading-snug">
+                                ${item.name}
+                            </h3>
+                            <p class="text-xs font-medium text-caramel-600">
+                                ${item.flavor}
+                            </p>
+                            <div class="pt-1">
+                                <span class="inline-block px-2.5 py-1 rounded-lg bg-rice-200/80 text-wood-800 text-xs">
+                                    甜度：${item.sweetness}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 底部互動提示 -->
+                    <div class="px-5 py-3.5 bg-rice-100/80 border-t border-rice-200 flex items-center justify-between text-xs font-medium text-wood-700 group-hover:text-brick-600 transition-colors">
+                        <span>點擊查看歷史與吃法</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                `;
+
+                // 點擊卡片開啟詳細 Modal (排除右上角書籤按鈕點擊)
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.quick-collect-btn')) return;
+                    openDessertModal(item);
+                });
+
+                // 綁定卡片上的快速收藏按鈕
+                const quickBtn = card.querySelector('.quick-collect-btn');
+                quickBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    togglePocketItem(item.id);
+                });
+
+                dessertGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * 開啟甜點詳細介紹 Modal
+         */
+        function openDessertModal(item) {
+            activeModalDessert = item;
+            const artBox = document.getElementById('modal-art-box');
+            artBox.className = `w-full sm:w-44 h-44 rounded-2xl flex-shrink-0 flex items-center justify-center p-4 shadow-inner bg-gradient-to-br ${item.bgGradient}`;
+            artBox.innerHTML = item.svg;
+
+            document.getElementById('modal-category').textContent = item.category;
+            document.getElementById('modal-district-text').textContent = item.district;
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-flavor').textContent = item.flavor;
+            document.getElementById('modal-sweetness').textContent = `甜度指數：${item.sweetness}`;
+            document.getElementById('modal-history').textContent = item.history;
+            document.getElementById('modal-how-to-eat').textContent = item.howToEat;
+            document.getElementById('modal-spots').textContent = item.spots;
+
+            updateModalCollectButton();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalPanel.classList.remove('scale-95');
+                modalPanel.classList.add('scale-100');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * 更新 Modal 內收藏按鈕狀態
+         */
+        function updateModalCollectButton() {
+            if (!activeModalDessert) return;
+            const isCollected = pocketList.includes(activeModalDessert.id);
+            const btnText = document.getElementById('modal-collect-text');
+            if (isCollected) {
+                modalCollectBtn.classList.remove('bg-brick-500', 'hover:bg-brick-600');
+                modalCollectBtn.classList.add('bg-wood-800', 'hover:bg-wood-900');
+                btnText.textContent = '已收錄於口袋清單（點擊移除）';
+            } else {
+                modalCollectBtn.classList.remove('bg-wood-800', 'hover:bg-wood-900');
+                modalCollectBtn.classList.add('bg-brick-500', 'hover:bg-brick-600');
+                btnText.textContent = '收藏到我的台南甜點清單';
+            }
+        }
+
+        /**
+         * 關閉甜點詳細介紹 Modal
+         */
+        function closeDessertModal() {
+            modal.classList.add('opacity-0');
+            modalPanel.classList.remove('scale-100');
+            modalPanel.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        /**
+         * 渲染台南散步甜食路線面板
+         */
+        function renderWalkingRoute(routeKey) {
+            const route = walkingRoutes[routeKey];
+            const panel = document.getElementById('route-content-panel');
+            if (!route || !panel) return;
+
+            const stopsHtml = route.stops.map((stop, idx) => `
+                <div class="relative bg-rice-100 p-5 rounded-2xl border border-rice-300 flex flex-col justify-between space-y-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-brick-500 text-white text-xs font-bold mb-2">
+                            ${stop.step}
+                        </span>
+                        <h4 class="font-serif text-lg font-bold text-wood-900">${stop.name}</h4>
+                        <p class="text-sm text-wood-700 mt-1.5 leading-relaxed">${stop.desc}</p>
+                    </div>
+                    <div class="text-xs text-caramel-600 font-medium pt-2">
+                        <i class="fa-solid fa-shoe-prints mr-1"></i> 散步推薦第 ${idx + 1} 站
+                    </div>
+                </div>
+            `).join('');
+
+            panel.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-rice-300 pb-5">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-wood-900">${route.title}</h3>
+                            <p class="text-wood-700 text-sm sm:text-base mt-1">${route.subtitle}</p>
+                        </div>
+                        <span class="inline-flex items-center px-4 py-2 rounded-xl bg-rice-200 text-wood-800 text-xs sm:text-sm font-medium self-start md:self-center">
+                            <i class="fa-regular fa-clock text-brick-500 mr-2"></i> ${route.duration}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        ${stopsHtml}
+                    </div>
+
+                    <div class="bg-brick-500/10 border border-brick-500/25 rounded-2xl p-4 flex items-center space-x-3 text-wood-900">
+                        <div class="w-9 h-9 rounded-full bg-brick-500 text-white flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-star text-sm"></i>
+                        </div>
+                        <p class="text-sm sm:text-base font-medium">${route.comboTip}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * 切換收藏項目並同步 localStorage
+         */
+        function togglePocketItem(id) {
+            const target = tainanDesserts.find(d => d.id === id);
+            if (!target) return;
+
+            const existsIndex = pocketList.indexOf(id);
+            if (existsIndex > -1) {
+                pocketList.splice(existsIndex, 1);
+                showToast(`已將「${target.name}」移出口袋清單`);
+            } else {
+                pocketList.push(id);
+                showToast(`已將「${target.name}」加入台南口袋清單！`);
+            }
+
+            localStorage.setItem('tainan_sweet_pocket', JSON.stringify(pocketList));
+            updatePocketUI();
+            renderDessertGrid();
+            updateModalCollectButton();
+        }
+
+        /**
+         * 更新口袋清單計數徽章與抽屜內容
+         */
+        function updatePocketUI() {
+            const count = pocketList.length;
+            pocketBadge.textContent = count;
+            mobilePocketBadge.textContent = count;
+            drawerCount.textContent = count;
+
+            if (count === 0) {
+                pocketListContainer.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-rice-200 text-caramel-500 flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </div>
+                        <p class="font-serif text-lg font-bold text-wood-900">口袋清單目前空空的</p>
+                        <p class="text-xs text-wood-700 max-w-xs mx-auto leading-relaxed">
+                            瀏覽「台南特色甜點圖鑑」並點擊書籤圖示，把想吃的府城甜點通通存起來吧！
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            pocketListContainer.innerHTML = pocketList.map(id => {
+                const item = tainanDesserts.find(d => d.id === id);
+                if (!item) return '';
+                return `
+                    <div class="bg-rice-100 p-4 rounded-2xl border border-rice-300 flex items-center justify-between gap-3">
+                        <div class="flex items-center space-x-3 cursor-pointer flex-1" onclick="openDessertModalById('${item.id}')">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${item.bgGradient} flex items-center justify-center p-1.5 flex-shrink-0">
+                                ${item.svg}
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-brick-500 font-medium">${item.district} · ${item.category}</span>
+                                <h4 class="font-serif font-bold text-wood-900 text-sm">${item.name}</h4>
+                                <p class="text-[11px] text-wood-700">${item.sweetness}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="togglePocketItem('${item.id}')" aria-label="移除此項" class="p-2 rounded-xl text-wood-700/60 hover:text-brick-500 hover:bg-rice-200 transition-colors">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 輔助函式：從抽屜點擊項目開啟詳情
+        window.openDessertModalById = function(id) {
+            const item = tainanDesserts.find(d => d.id === id);
+            if (item) {
+                closePocketDrawer();
+                openDessertModal(item);
+            }
+        };
+
+        // 開啟與關閉口袋清單抽屜
+        function openPocketDrawer() {
+            pocketDrawer.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawerBackdrop.classList.remove('opacity-0');
+                drawerPanel.classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePocketDrawer() {
+            drawerBackdrop.classList.add('opacity-0');
+            drawerPanel.classList.add('translate-x-full');
+            setTimeout(() => {
+                pocketDrawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // 隨機抽一款台南甜互動功能
+        function pickRandomDessert() {
+            const randomIndex = Math.floor(Math.random() * tainanDesserts.length);
+            const chosen = tainanDesserts[randomIndex];
+            openDessertModal(chosen);
+            showToast(`今日府城甜籤：${chosen.name}！`);
+        }
+
+        // ==================== 事件監聽綁定 ====================
+        // 分類篩選按鈕
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brick-500', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-rice-50', 'text-wood-800', 'border', 'border-rice-300');
+                });
+                btn.classList.remove('bg-rice-50', 'text-wood-800', 'border', 'border-rice-300');
+                btn.classList.add('bg-brick-500', 'text-white', 'shadow-sm');
+
+                currentCategory = btn.getAttribute('data-category');
+                renderDessertGrid();
+            });
+        });
+
+        // 搜尋輸入與清除
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !currentSearch);
+            renderDessertGrid();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            renderDessertGrid();
+        });
+
+        resetFilterBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            filterBtns[0].click();
+        });
+
+        // 散步路線頁籤切換
+        const routeTabs = document.querySelectorAll('.route-tab');
+        routeTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                routeTabs.forEach(t => {
+                    t.classList.remove('bg-brick-500', 'text-white', 'shadow-md');
+                    t.classList.add('bg-rice-50', 'text-wood-800', 'border', 'border-rice-300');
+                });
+                tab.classList.remove('bg-rice-50', 'text-wood-800', 'border', 'border-rice-300');
+                tab.classList.add('bg-brick-500', 'text-white', 'shadow-md');
+
+                renderWalkingRoute(tab.getAttribute('data-route'));
+            });
+        });
+
+        // Modal 相關按鈕
+        closeModalBtn.addEventListener('click', closeDessertModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDessertModal();
+        });
+        modalCollectBtn.addEventListener('click', () => {
+            if (activeModalDessert) {
+                togglePocketItem(activeModalDessert.id);
+            }
+        });
+
+        // 抽屜相關按鈕
+        document.getElementById('open-drawer-btn').addEventListener('click', openPocketDrawer);
+        document.getElementById('mobile-drawer-btn').addEventListener('click', openPocketDrawer);
+        document.getElementById('close-drawer-btn').addEventListener('click', closePocketDrawer);
+        drawerBackdrop.addEventListener('click', closePocketDrawer);
+        document.getElementById('clear-pocket-btn').addEventListener('click', () => {
+            if (pocketList.length === 0) return;
+            pocketList = [];
+            localStorage.setItem('tainan_sweet_pocket', '[]');
+            updatePocketUI();
+            renderDessertGrid();
+            showToast('已清空所有收藏的甜點');
+        });
+
+        // 隨機抽一款台南甜按鈕
+        document.getElementById('random-dessert-btn').addEventListener('click', pickRandomDessert);
+        document.getElementById('mobile-random-btn').addEventListener('click', pickRandomDessert);
+
+        // 手機版選單開關
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars', !isHidden);
+            menuIcon.classList.toggle('fa-xmark', isHidden);
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-xmark');
+            });
+        });
+
+        // ESC 鍵關閉彈窗或抽屜
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!modal.classList.contains('hidden')) closeDessertModal();
+                if (!pocketDrawer.classList.contains('hidden')) closePocketDrawer();
+            }
+        });
+
+        // 初始化頁面
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDessertGrid();
+            renderWalkingRoute('zhongxi');
+            updatePocketUI();
+        });
+    </script>
+</body>
+</html>
