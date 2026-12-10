@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首爾甜時光 · SEOUL SWEET | 韓國特色甜點與咖啡廳散步圖鑑</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif KR/TC & Noto Sans TC & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+KR:wght@600;700&family=Noto+Serif+TC:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 自訂 Tailwind 設定與韓系文青咖啡廳色票 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oatmeal: {
+                            50: '#FDFCFA',
+                            100: '#FBF9F5', // 燕麥奶白主背景
+                            200: '#F4EFE6', // 暖米杏次背景
+                            300: '#E6DDD0',
+                        },
+                        espresso: {
+                            600: '#6E5644',
+                            700: '#5C4636',
+                            800: '#4A3728', // 濃縮咖啡深棕文字
+                            900: '#332419',
+                        },
+                        croffle: {
+                            400: '#D49A6A',
+                            500: '#C48450', // 焦糖可頌棕點綴
+                            600: '#A66B3B',
+                        },
+                        matcha: {
+                            400: '#9EAD90',
+                            500: '#8A9A7B', // 抹茶奶霜綠
+                            600: '#6F7F61',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', '"Noto Serif KR"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        english: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂細膩捲軸與韓系紙質感 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D49A6A;
+            border-radius: 9999px;
+        }
+        .photo-overlay-gradient {
+            background: linear-gradient(to top, rgba(51, 36, 25, 0.72) 0%, rgba(51, 36, 25, 0.15) 45%, rgba(51, 36, 25, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-oatmeal-100 text-espresso-800 font-sans antialiased selection:bg-croffle-500 selection:text-white">
+
+    <!-- ==================== 1. 頂部導覽列 (Navbar) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-oatmeal-100/90 backdrop-blur-md border-b border-oatmeal-300/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 品牌標誌 -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-espresso-800 text-oatmeal-50 flex items-center justify-center shadow-sm group-hover:bg-croffle-500 transition-colors">
+                        <i class="fa-solid fa-mug-hot text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-wider text-espresso-900 block leading-none">首爾甜時光</span>
+                        <span class="font-english italic text-xs text-croffle-500 tracking-widest block mt-0.5">SEOUL SWEET · 디저트 산책</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版導覽連結與互動按鈕 -->
+                <nav class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="#catalog" class="text-espresso-800 hover:text-croffle-500 font-medium transition-colors py-2">韓國甜點圖鑑</a>
+                    <a href="#routes" class="text-espresso-800 hover:text-croffle-500 font-medium transition-colors py-2">首爾散步路線</a>
+                    <a href="#culture" class="text-espresso-800 hover:text-croffle-500 font-medium transition-colors py-2">咖啡廳小百科</a>
+                    
+                    <!-- 隨機抽一款韓式甜點 -->
+                    <button id="random-dessert-btn" type="button" class="px-4 py-2.5 rounded-full bg-matcha-500 hover:bg-matcha-600 text-white text-sm font-medium transition-all shadow-sm hover:shadow flex items-center space-x-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>오늘 뭐 먹지? 隨機選甜</span>
+                    </button>
+
+                    <!-- 口袋清單按鈕 -->
+                    <button id="open-drawer-btn" type="button" class="relative p-2.5 rounded-full bg-oatmeal-200 hover:bg-croffle-500 text-espresso-800 hover:text-white transition-colors" aria-label="開啟我的首爾甜點口袋清單">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span id="pocket-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-croffle-500 text-white text-[11px] font-bold flex items-center justify-center border-2 border-oatmeal-100">0</span>
+                    </button>
+                </nav>
+
+                <!-- 手機版右側按鈕群 -->
+                <div class="md:hidden flex items-center space-x-2">
+                    <button id="mobile-random-btn" type="button" aria-label="隨機選韓國甜點" class="p-2.5 rounded-xl bg-matcha-500 text-white text-sm shadow-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                    <button id="mobile-drawer-btn" type="button" aria-label="口袋清單" class="relative p-2.5 rounded-xl bg-oatmeal-200 text-espresso-800">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span id="mobile-pocket-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-croffle-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-2.5 rounded-xl text-espresso-800 hover:bg-oatmeal-200 focus:outline-none">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-oatmeal-50 border-b border-oatmeal-300 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#catalog" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-800 hover:bg-oatmeal-200/70">韓國甜點圖鑑 (디저트)</a>
+            <a href="#routes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-800 hover:bg-oatmeal-200/70">首爾熱門甜點散步路線</a>
+            <a href="#culture" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-espresso-800 hover:bg-oatmeal-200/70">韓系咖啡廳「얼죽아」小百科</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. Hero 視覺區 (真實韓系咖啡廳甜點攝影) ==================== -->
+    <section id="hero" class="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-gradient-to-b from-oatmeal-200/80 via-oatmeal-100 to-oatmeal-100">
+        <!-- 韓系柔和色彩光暈 -->
+        <div class="absolute top-20 right-[-6%] w-80 h-80 rounded-full bg-croffle-500/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-6 left-[-5%] w-72 h-72 rounded-full bg-matcha-500/15 blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- 左側主文案 -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-oatmeal-200 border border-oatmeal-300 text-espresso-700 text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-croffle-500 animate-pulse"></span>
+                        <span>서울 디저트 투어 · 聖水洞到益善洞的味覺散步</span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold text-espresso-900 leading-[1.22] tracking-tight">
+                        走進首爾的午後陽光，<br>品嚐一口<span class="text-croffle-500 underline decoration-matcha-500/50 decoration-4 underline-offset-8">韓系溫柔甜食</span>
+                    </h1>
+                    <p class="text-espresso-600 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        從廣藏市場現煎焦香的黑糖堅果糖餅、宮廷御用的蜂蜜肉桂藥果，到聖水洞紅磚咖啡廳裡酥脆迷人的焦糖可頌鬆餅與胖卡龍。跟著我們一起收藏最道地的韓國甜點日常！
+                    </p>
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-espresso-800 hover:bg-croffle-500 text-white font-medium text-lg shadow-lg shadow-espresso-800/15 hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2">
+                            <span>探索 8 款韓國甜點</span>
+                            <i class="fa-solid fa-arrow-right text-base"></i>
+                        </a>
+                        <a href="#routes" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-oatmeal-50 hover:bg-white text-espresso-800 border border-oatmeal-300 font-medium text-lg transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-map-pin text-matcha-600"></i>
+                            <span>首爾咖啡廳散步路線</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側真實韓系咖啡廳美食攝影主視覺卡片 -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="rounded-3xl bg-oatmeal-50 p-4 sm:p-5 shadow-2xl border border-oatmeal-300 relative overflow-hidden group">
+                            <!-- 韓系拍立得 / 咖啡廳菜單頂部標籤 -->
+                            <div class="flex items-center justify-between border-b border-oatmeal-200 pb-3 mb-4">
+                                <span class="font-english italic text-sm text-espresso-700 font-semibold">Seoul Cafe & Bakery</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-matcha-500/15 text-matcha-600 font-medium">크로플 & 아이스 아메리카노</span>
+                            </div>
+
+                            <!-- 真實高解析韓式焦糖可頌鬆餅與冰美式攝影圖 -->
+                            <div class="rounded-2xl overflow-hidden bg-oatmeal-200 aspect-[4/3] relative shadow-inner">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=1000&q=85" 
+                                    alt="首爾咖啡廳人氣焦糖可頌鬆餅與鮮奶油甜點" 
+                                    class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85';"
+                                >
+                                <div class="absolute inset-0 photo-overlay-gradient pointer-events-none"></div>
+                                
+                                <!-- 照片底部韓系說明卡 -->
+                                <div class="absolute bottom-3 left-3 right-3 bg-oatmeal-50/92 backdrop-blur-md text-espresso-900 px-4 py-3 rounded-xl flex items-center justify-between shadow-md border border-oatmeal-300/60">
+                                    <div>
+                                        <p class="text-[11px] text-croffle-600 font-semibold">인기 메뉴 · 首爾咖啡廳必點</p>
+                                        <p class="font-serif text-sm font-bold">焦糖可頌鬆餅 크로플 & 冰美式</p>
+                                    </div>
+                                    <span class="text-xs px-2.5 py-1 rounded-lg bg-espresso-800 text-oatmeal-50 font-medium">얼죽아</span>
+                                </div>
+                            </div>
+
+                            <!-- 底部三欄亮點 -->
+                            <div class="grid grid-cols-3 gap-2 pt-4 text-center">
+                                <div class="p-2.5 rounded-2xl bg-oatmeal-100 border border-oatmeal-200">
+                                    <p class="font-serif text-base font-bold text-croffle-600">傳統宮廷</p>
+                                    <p class="text-[11px] text-espresso-600 mt-0.5">藥果 · 蜜打糕</p>
+                                </div>
+                                <div class="p-2.5 rounded-2xl bg-oatmeal-100 border border-oatmeal-200">
+                                    <p class="font-serif text-base font-bold text-matcha-600">聖水潮流</p>
+                                    <p class="text-[11px] text-espresso-600 mt-0.5">可頌鬆餅 · 胖卡龍</p>
+                                </div>
+                                <div class="p-2.5 rounded-2xl bg-oatmeal-100 border border-oatmeal-200">
+                                    <p class="font-serif text-base font-bold text-espresso-800">街頭暖心</p>
+                                    <p class="text-[11px] text-espresso-600 mt-0.5">堅果糖餅 · 核桃燒</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. 韓國特色甜點圖鑑 (真實美食攝影 + 搜尋 + 分類篩選) ==================== -->
+    <section id="catalog" class="py-20 md:py-28 bg-oatmeal-50 border-t border-oatmeal-300/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 區塊標題 -->
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                <span class="font-english italic text-croffle-500 text-lg tracking-widest">Korean Dessert Collection</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900">韓國人氣甜點圖鑑</h2>
+                <p class="text-espresso-600 text-base sm:text-lg">
+                    精選 8 款從韓國傳統市場到現代文青咖啡廳最具代表性的甜點，點擊卡片可看韓文發音、口感解析與飲品搭配。
+                </p>
+            </div>
+
+            <!-- 搜尋框與分類篩選列 -->
+            <div class="bg-oatmeal-100 p-4 sm:p-6 rounded-3xl border border-oatmeal-300 mb-10 shadow-xs">
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                    <!-- 分類標籤按鈕群 -->
+                    <div id="filter-buttons" class="flex flex-wrap justify-center md:justify-start gap-2 w-full md:w-auto">
+                        <button data-category="all" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-espresso-800 text-white shadow-sm">
+                            全部 (8)
+                        </button>
+                        <button data-category="傳統宮廷糕點" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-oatmeal-50 text-espresso-800 border border-oatmeal-300 hover:bg-oatmeal-200">
+                            傳統宮廷糕點
+                        </button>
+                        <button data-category="咖啡廳網美系" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-oatmeal-50 text-espresso-800 border border-oatmeal-300 hover:bg-oatmeal-200">
+                            咖啡廳網美系
+                        </button>
+                        <button data-category="街頭暖心小吃" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-oatmeal-50 text-espresso-800 border border-oatmeal-300 hover:bg-oatmeal-200">
+                            街頭暖心小吃
+                        </button>
+                        <button data-category="沁涼雪花冰" class="filter-btn px-4 py-2 rounded-xl font-medium text-sm transition-all bg-oatmeal-50 text-espresso-800 border border-oatmeal-300 hover:bg-oatmeal-200">
+                            沁涼雪花冰
+                        </button>
+                    </div>
+
+                    <!-- 即時關鍵字搜尋框 -->
+                    <div class="relative w-full md:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-espresso-600/60 text-sm"></i>
+                        <input 
+                            id="search-input" 
+                            type="text" 
+                            placeholder="搜尋藥果、可頌鬆餅、聖水洞..." 
+                            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-oatmeal-50 border border-oatmeal-300 text-sm text-espresso-800 placeholder-espresso-600/50 focus:outline-none focus:border-croffle-500 focus:ring-2 focus:ring-croffle-500/20 transition-all"
+                        >
+                        <button id="clear-search-btn" type="button" aria-label="清除搜尋" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-espresso-600/60 hover:text-croffle-500">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 甜點卡片網格 (JS 動態渲染真實美食攝影卡片) -->
+            <div id="dessert-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 動態卡片內容 -->
+            </div>
+
+            <!-- 查無資料時的友善提示 -->
+            <div id="empty-state" class="hidden text-center py-16 bg-oatmeal-100 rounded-3xl border border-dashed border-oatmeal-300">
+                <i class="fa-solid fa-cookie-bite text-4xl text-croffle-500 mb-3"></i>
+                <p class="font-serif text-xl font-bold text-espresso-900">找不到符合條件的韓國甜點</p>
+                <p class="text-sm text-espresso-600 mt-1">試試看搜尋「藥果」、「糖餅」、「胖卡龍」或切換其他分類吧！</p>
+                <button id="reset-filter-btn" type="button" class="mt-4 px-5 py-2 rounded-xl bg-espresso-800 text-white text-sm font-medium hover:bg-croffle-500 transition-colors">
+                    顯示全部甜點
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 首爾熱門甜點散步路線 (互動式區域推薦) ==================== -->
+    <section id="routes" class="py-20 md:py-28 bg-oatmeal-100 border-t border-oatmeal-300/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="font-english italic text-croffle-500 text-lg tracking-widest">Seoul Cafe Hopping Routes</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900">首爾熱門甜點散步路線</h2>
+                <p class="text-espresso-600 text-base sm:text-lg">
+                    韓國人的日常就是「밥배 따로, 디저트배 따로（吃正餐的胃與裝甜點的胃是分開的）」，跟著三大散步動線攻略首爾咖啡廳！
+                </p>
+            </div>
+
+            <!-- 三大首爾熱門商圈頁籤 -->
+            <div class="flex flex-col sm:flex-row justify-center gap-3 mb-10" role="tablist">
+                <button data-route="seongsu" class="route-tab active px-6 py-3.5 rounded-2xl font-serif font-bold text-base transition-all bg-espresso-800 text-white shadow-md flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>聖水洞 성수동・紅磚工廠咖啡街</span>
+                </button>
+                <button data-route="yeonnam" class="route-tab px-6 py-3.5 rounded-2xl font-serif font-bold text-base transition-all bg-oatmeal-50 text-espresso-800 border border-oatmeal-300 hover:bg-oatmeal-200 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-tree"></i>
+                    <span>延南洞 연남동・京義線林蔭道</span>
+                </button>
+                <button data-route="ikseon" class="route-tab px-6 py-3.5 rounded-2xl font-serif font-bold text-base transition-all bg-oatmeal-50 text-espresso-800 border border-oatmeal-300 hover:bg-oatmeal-200 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-torii-gate"></i>
+                    <span>益善洞 익선동・復古韓屋甜點巷</span>
+                </button>
+            </div>
+
+            <!-- 路線內容展示面板 -->
+            <div id="route-content-panel" class="bg-oatmeal-50 rounded-3xl p-6 sm:p-10 border border-oatmeal-300 shadow-lg">
+                <!-- 動態注入路線詳情 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. 韓系咖啡廳與甜點文化小百科 ==================== -->
+    <section id="culture" class="py-20 bg-espresso-900 text-oatmeal-100 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="font-english italic text-croffle-400 text-lg tracking-widest">Korean Cafe Culture</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-snug">
+                        為什麼韓國人冬天也要喝冰美式？<br>認識「얼죽아」與復古奶奶風甜點
+                    </h2>
+                    <p class="text-oatmeal-200/85 leading-relaxed text-base sm:text-lg">
+                        在韓國咖啡廳文化中，有一個著名的流行語叫 <strong>「얼죽아」（얼어 죽어도 아이스 아메리카노，冷死也要喝冰美式）</strong>。因為韓國甜點如胖卡龍、焦糖可頌鬆餅與糖餅普遍甜度濃郁，搭配清爽微苦的冰美式咖啡（아아）正好達到絕妙平衡。
+                    </p>
+                    <p class="text-oatmeal-200/85 leading-relaxed text-base sm:text-lg">
+                        此外，近年韓國年輕世代掀起一股 <strong>「할매니얼」（奶奶口味＋千禧世代）</strong>風潮，讓傳統的藥果、黑芝麻、黃豆粉與打糕重新登上潮流咖啡廳的甜點櫃！
+                    </p>
+                </div>
+
+                <!-- 韓國點餐實用韓文小卡 -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-espresso-800/90 border border-croffle-500/30 p-6 sm:p-8 rounded-3xl space-y-5">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-matcha-500/20 text-matcha-400 flex items-center justify-center">
+                                <i class="fa-solid fa-language text-lg"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-white">韓國咖啡廳點餐實用韓文小抄</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                            <div class="p-3.5 rounded-2xl bg-espresso-900/70 border border-oatmeal-300/10">
+                                <p class="text-croffle-400 font-bold">아이스 아메리카노 (아아)</p>
+                                <p class="text-oatmeal-200/80 text-xs mt-1">冰美式咖啡 · 搭配所有韓式甜點的靈魂標配</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-espresso-900/70 border border-oatmeal-300/10">
+                                <p class="text-croffle-400 font-bold">먹고 갈게요 / 포장해 주세요</p>
+                                <p class="text-oatmeal-200/80 text-xs mt-1">內用（在這裡吃）/ 外帶（請幫我打包）</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-espresso-900/70 border border-oatmeal-300/10">
+                                <p class="text-matcha-400 font-bold">인기 메뉴가 뭐예요?</p>
+                                <p class="text-oatmeal-200/80 text-xs mt-1">請問店裡最受歡迎的招牌甜點是什麼？</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-espresso-900/70 border border-oatmeal-300/10">
+                                <p class="text-matcha-400 font-bold">1인 1음료 (每人一杯飲料)</p>
+                                <p class="text-oatmeal-200/80 text-xs mt-1">韓國咖啡廳內用禮儀：每人需點一杯飲品</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. 頁尾 (Footer) ==================== -->
+    <footer class="bg-espresso-900 text-oatmeal-200/80 border-t border-oatmeal-300/15 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left space-y-1">
+                    <p class="font-serif text-lg font-bold text-white">首爾甜時光 · SEOUL SWEET</p>
+                    <p class="text-xs text-oatmeal-200/60">為熱愛韓國咖啡廳與傳統糕點的旅人打造的甜點散步指南</p>
+                </div>
+
+                <!-- GitHub Pages 部署提示小卡 -->
+                <div class="bg-espresso-800 px-4 py-3 rounded-2xl border border-oatmeal-300/15 text-xs text-oatmeal-200/80 max-w-md">
+                    <p class="font-medium text-croffle-400 mb-1 flex items-center gap-1.5">
+                        <i class="fa-brands fa-github"></i> GitHub Pages 免費部署教學
+                    </p>
+                    <p>將本頁面儲存為 <code class="bg-espresso-900 px-1.5 py-0.5 rounded text-oatmeal-100">index.html</code> 上傳至 GitHub 儲存庫，於 Settings &gt; Pages 選擇 main 分支即可擁有專屬網址！</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 甜點詳細介紹彈出視窗 (Modal - 真實大圖版) ==================== -->
+    <div id="dessert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-900/75 backdrop-blur-sm opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true">
+        <div id="modal-panel" class="bg-oatmeal-50 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-oatmeal-300 transform scale-95 transition-transform duration-300 relative">
+            <!-- 關閉按鈕 -->
+            <button id="close-modal-btn" type="button" aria-label="關閉視窗" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-oatmeal-50/90 hover:bg-espresso-800 text-espresso-800 hover:text-white flex items-center justify-center shadow-md transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- 頂部橫幅真實美食大圖 -->
+            <div class="relative w-full h-60 sm:h-72 bg-oatmeal-200 overflow-hidden">
+                <img id="modal-photo" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 photo-overlay-gradient"></div>
+                <div class="absolute bottom-4 left-6 right-6 flex flex-wrap items-end justify-between gap-2 text-white">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span id="modal-category" class="px-3 py-1 rounded-full bg-espresso-800/90 backdrop-blur-xs text-white text-xs font-medium"></span>
+                            <span id="modal-korean-badge" class="px-3 py-1 rounded-full bg-croffle-500/95 text-white text-xs font-bold"></span>
+                        </div>
+                        <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white drop-shadow-sm"></h3>
+                    </div>
+                    <span id="modal-sweetness" class="text-xs text-espresso-900 bg-oatmeal-50/95 px-3 py-1.5 rounded-xl font-semibold shadow-xs"></span>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- 風味與區域副標 -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-oatmeal-300">
+                    <p id="modal-flavor" class="text-sm sm:text-base font-semibold text-croffle-600"></p>
+                    <span class="text-xs font-medium text-espresso-700 bg-oatmeal-200 px-3 py-1 rounded-full self-start sm:self-auto">
+                        <i class="fa-solid fa-location-dot text-croffle-500 mr-1"></i>
+                        <span id="modal-district-text"></span>
+                    </span>
+                </div>
+
+                <!-- 文化故事與口感解析 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-oatmeal-100 p-5 rounded-2xl border border-oatmeal-300/80 space-y-2">
+                        <h4 class="font-serif font-bold text-espresso-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-croffle-500"></i> 甜點故事與起源
+                        </h4>
+                        <p id="modal-history" class="text-sm text-espresso-700 leading-relaxed"></p>
+                    </div>
+                    <div class="bg-oatmeal-100 p-5 rounded-2xl border border-oatmeal-300/80 space-y-2">
+                        <h4 class="font-serif font-bold text-espresso-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-mug-saucer text-matcha-600"></i> 韓國人道地吃法與飲品搭配
+                        </h4>
+                        <p id="modal-how-to-eat" class="text-sm text-espresso-700 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- 推薦出沒商圈與收藏按鈕 -->
+                <div class="pt-4 border-t border-oatmeal-300 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-center sm:text-left">
+                        <span class="text-xs text-espresso-600 block">推薦出沒商圈與名店聚集地</span>
+                        <span id="modal-spots" class="font-serif font-bold text-espresso-900 text-sm"></span>
+                    </div>
+                    <button id="modal-collect-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-espresso-800 hover:bg-croffle-500 text-white font-medium text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span id="modal-collect-text">加入我的首爾甜點口袋清單</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 我的首爾甜點口袋清單 (側邊抽屜 Drawer) ==================== -->
+    <div id="pocket-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <!-- 遮罩背景 -->
+        <div id="drawer-backdrop" class="fixed inset-0 bg-espresso-900/60 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+        
+        <!-- 右側滑出面板 -->
+        <div id="drawer-panel" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-oatmeal-50 shadow-2xl border-l border-oatmeal-300 transform translate-x-full transition-transform duration-300 flex flex-col">
+            <!-- 抽屜標題列 -->
+            <div class="p-6 bg-oatmeal-100 border-b border-oatmeal-300 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-croffle-500 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-bookmark"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-espresso-900">我的首爾甜點口袋清單</h3>
+                        <p class="text-xs text-espresso-600">支援一鍵複製行程清單，出發韓國直接照著吃！</p>
+                    </div>
+                </div>
+                <button id="close-drawer-btn" type="button" aria-label="關閉清單" class="w-9 h-9 rounded-full bg-oatmeal-200 hover:bg-espresso-800 text-espresso-800 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- 清單內容區 -->
+            <div id="pocket-list-container" class="flex-1 overflow-y-auto p-6 space-y-3">
+                <!-- 由 JS 動態渲染收藏項目 -->
+            </div>
+
+            <!-- 底部操作列 (含一鍵複製行程功能) -->
+            <div class="p-5 bg-oatmeal-100 border-t border-oatmeal-300 space-y-3">
+                <div class="flex items-center justify-between text-xs text-espresso-600">
+                    <span>已收藏 <strong id="drawer-count" class="text-croffle-600 text-sm">0</strong> 款韓國甜點</span>
+                    <button id="clear-pocket-btn" type="button" class="text-espresso-600 hover:text-croffle-600 underline">
+                        清空清單
+                    </button>
+                </div>
+                <button id="copy-pocket-btn" type="button" class="w-full py-3 rounded-2xl bg-espresso-800 hover:bg-croffle-500 text-white text-sm font-medium transition-colors flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>一鍵複製我的韓國甜點清單</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 提示訊息吐司 (Toast Notification) ==================== -->
+    <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center space-x-2 px-5 py-3 rounded-full bg-espresso-900 text-oatmeal-50 text-sm font-medium shadow-xl border border-croffle-500/40">
+        <i class="fa-solid fa-circle-check text-croffle-400"></i>
+        <span id="toast-text">已加入口袋清單</span>
+    </div>
+
+    <!-- ==================== JavaScript 完整互動邏輯 ==================== -->
+    <script>
+        // 通用備援真實甜點美食攝影圖 (避免任何網路異常導致破圖)
+        const FALLBACK_DESSERT_IMG = 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=85';
+
+        // 1. 韓國 8 款經典甜點資料庫 (全面採用高質感真實美食攝影照片)
+        const koreanDesserts = [
+            {
+                id: 'yakgwa',
+                name: '傳統蜂蜜藥果',
+                koreanName: '약과 (Yakgwa)',
+                category: '傳統宮廷糕點',
+                secondaryCategory: '',
+                district: '益善洞 · 廣藏市場',
+                sweetness: '蜜香濃甜 ★★★★☆',
+                flavor: '清雅生薑肉桂蜜香 × 酥鬆多層次油炸餅身',
+                image: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=85',
+                spots: '益善洞韓屋咖啡街、廣藏市場、聖水洞藥果專賣店',
+                history: '藥果最早可追溯至高麗時代，因製作時使用大量珍貴的蜂蜜（在古代韓國蜂蜜被視為具有滋補養生功效的「藥」），故得名「藥果」。近年在年輕人之間爆紅，衍生出「藥果餅乾」與「藥果霜淇淋」等創意吃法。',
+                howToEat: '正統吃法是搭配微苦的熱綠茶或冰美式；若在首爾潮流咖啡廳，強烈推薦點「藥果香草冰淇淋」，冷熱交融、酥軟兼備！'
+            },
+            {
+                id: 'fatcaron',
+                name: '韓式厚餡胖卡龍',
+                koreanName: '뚱카롱 (Fatcaron)',
+                category: '咖啡廳網美系',
+                secondaryCategory: '',
+                district: '延南洞 · 弘大商圈',
+                sweetness: '幸福全糖 ★★★★★',
+                flavor: '減糖杏仁餅殼 × 超厚實伯爵奶茶／草莓乳酪夾心',
+                image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=900&q=85',
+                spots: '延南洞京義線林蔭道、弘大延禧洞、新沙洞林蔭道',
+                history: '胖卡龍是「胖胖的馬卡龍（뚱뚱한 마카롱）」的韓文縮寫。韓國甜點師改良了傳統法式馬卡龍偏甜的餅殼，並塞入高達 3～5 公分的濃厚義式蛋白霜奶油與整顆新鮮草莓、Oreo 餅乾，成為風靡亞洲的韓系視覺系甜點。',
+                howToEat: '剛從冷藏櫃取出時稍微回溫 3 分鐘口感最佳，內餡綿密如冰淇淋，一定要搭配無糖冰美式（아아）一起享用。'
+            },
+            {
+                id: 'injeolmi-bingsu',
+                name: '黃豆粉年糕雪花冰',
+                koreanName: '인절미 빙수 (Injeolmi Bingsu)',
+                category: '沁涼雪花冰',
+                secondaryCategory: '傳統宮廷糕點',
+                district: '明洞 · 弘大 · 江南',
+                sweetness: '堅果溫潤甜 ★★★☆☆',
+                flavor: '綿密牛奶雪花冰 × 香濃炒黃豆粉 × Q彈切糕',
+                image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85',
+                spots: '明洞雪冰門市、弘大商圈、三清洞傳統茶屋',
+                history: '韓式刨冰（팥빙수）在韓國咖啡連鎖店創意下進化成細緻如白雪的「牛奶雪花冰」，撒滿香氣十足的韓國傳統炒黃豆粉、杏仁片與軟糯年糕丁，成為四季皆受歡迎的國民共享甜點。',
+                howToEat: '吃的時候先別急著大力攪拌（小心嗆到黃豆粉！），先用湯匙挖取表層黃豆粉與牛奶冰一起入口，吃到一半再淋上附贈的煉乳。'
+            },
+            {
+                id: 'seed-hotteok',
+                name: '黑糖堅果糖餅',
+                koreanName: '씨앗호떡 (Hotteok)',
+                category: '街頭暖心小吃',
+                secondaryCategory: '',
+                district: '南大門 · 廣藏市場 · 釜山',
+                sweetness: '焦香甜蜜 ★★★★☆',
+                flavor: '金黃酥脆油煎餅皮 × 爆漿黑糖肉桂蜜 × 葵花籽核桃',
+                image: 'https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=900&q=85',
+                spots: '南大門市場入口、廣藏市場、明洞街頭攤車',
+                history: '糖餅是韓國秋冬街頭最具代表性的國民小吃，起源於釜山南浦洞的「堅果糖餅」更將煎得金黃酥脆的麵餅剪開，塞入滿滿南瓜籽、葵花籽與碎花生，香脆與爆漿口感令人一試成主顧。',
+                howToEat: '剛出鍋時裡頭的黑糖漿非常燙口！建議先從邊緣小口咬開散熱，讓香脆的堅果與溫熱黑糖在嘴裡融合。'
+            },
+            {
+                id: 'dalgona',
+                name: '復古焦糖椪糖',
+                koreanName: '달고나 (Dalgona)',
+                category: '街頭暖心小吃',
+                secondaryCategory: '',
+                district: '惠化大學路 · 鐘路三街',
+                sweetness: '純粹焦糖甜 ★★★★☆',
+                flavor: '手熬琥珀焦糖 × 小蘇打蓬鬆酥脆感',
+                image: 'https://images.unsplash.com/photo-1582716401301-b2407dc7563d?auto=format&fit=crop&w=900&q=85',
+                spots: '惠化站大學路巷弄、景福宮周邊懷舊小攤、益善洞',
+                history: '1970～1980 年代韓國小學校門口的經典零嘴，老闆在鐵勺上將砂糖融化後加入一點小蘇打粉快速攪拌膨脹，壓平並印上星星或雨傘圖案。若能完整剝出圖案還能再免費獲得一片！',
+                howToEat: '除了直接撥碎當糖果吃，現在韓國咖啡廳最流行把椪糖塊放在冰拿鐵最上方，做成香甜迷人的「椪糖拿鐵（달고나 라떼）」。'
+            },
+            {
+                id: 'croffle',
+                name: '焦糖可頌鬆餅',
+                koreanName: '크로플 (Croffle)',
+                category: '咖啡廳網美系',
+                secondaryCategory: '',
+                district: '聖水洞 · 漢南洞',
+                sweetness: '奶油焦香 ★★★★☆',
+                flavor: '法國發酵奶油可頌 × 琥珀脆糖衣 × 鮮奶油冰淇淋',
+                image: 'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=900&q=85',
+                spots: '聖水洞咖啡街、漢南洞坡道咖啡廳、新沙洞',
+                history: '結合可頌（Croissant）與鬆餅（Waffle）的創意甜點，在首爾聖水洞與漢南洞咖啡廳發揚光大。將生可頌麵糰裹上珍珠糖放入鬆餅機熱壓，創造出外層焦糖脆殼、內裡千層酥軟的絕佳口感。',
+                howToEat: '趁熱切開沾取微融的香草冰淇淋與肉桂粉，感受熱呼呼的奶油酥香與冰涼奶香交織的幸福感。'
+            },
+            {
+                id: 'hodugwaja',
+                name: '奶油紅豆核桃燒',
+                koreanName: '호두과자 (Hodugwaja)',
+                category: '街頭暖心小吃',
+                secondaryCategory: '傳統宮廷糕點',
+                district: '首爾站 · 仁寺洞 · 高速休息站',
+                sweetness: '溫潤豆沙甜 ★★★☆☆',
+                flavor: '鬆軟雞蛋糕外皮 × 綿密紅豆泥 × 酥脆大塊核桃仁',
+                image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=85',
+                spots: '首爾車站伴手禮專櫃、仁寺洞街頭、韓國高速公路休息站',
+                history: '1934 年誕生於忠清南道天安市的經典名產，因為造型像一顆小核桃且內餡包入整塊香脆核桃仁而得名。如今在首爾街頭還流行夾入一整塊厚切有鹽奶油的「紅豆奶油核桃燒（앙버터 호두과자）」。',
+                howToEat: '剛烤好熱騰騰時外皮微脆最美味；若買紅豆奶油口味，則適合微涼時品嚐冰涼鹹奶油與甜紅豆的絕妙反差。'
+            },
+            {
+                id: 'kkultteok',
+                name: '彩虹芝麻蜜打糕',
+                koreanName: '꿀떡 (Kkultteok)',
+                category: '傳統宮廷糕點',
+                secondaryCategory: '',
+                district: '廣藏市場 · 望遠市場',
+                sweetness: '清甜米香 ★★★☆☆',
+                flavor: '天然南瓜艾草糯米皮 × 黑芝麻蜂蜜流心餡',
+                image: 'https://images.unsplash.com/photo-1582716401301-b2407dc7563d?auto=format&fit=crop&w=900&q=85',
+                spots: '廣藏市場年糕攤、望遠市場、通仁市場',
+                history: '韓式傳統年糕（떡）種類繁多，其中「蜜打糕」以天然南瓜粉、艾草粉與紫薯粉將糯米糰染成粉嫩的馬卡龍色彩，裡頭包入炒香的黑芝麻粉與蜂蜜，小巧一口一個，是韓國節慶與日常最療癒的米食點心。',
+                howToEat: '一口一顆剛剛好，咬開時要小心裡頭微流動的芝麻蜂蜜糖漿！搭配無糖麥茶或玄米茶最能襯托糯米清香。'
+            }
+        ];
+
+        // 2. 首爾三大熱門甜點散步路線資料庫
+        const seoulRoutes = {
+            seongsu: {
+                title: '聖水洞 성수동・紅磚工廠咖啡街路線',
+                subtitle: '首爾最時髦的「韓國布魯克林」，老舊印刷廠與鞋廠變身超質感烘焙名店',
+                duration: '建議停留：3 ~ 4 小時（地鐵 2 號線聖水站 3 號出口出發）',
+                stops: [
+                    { step: '第一站', name: '聖水洞紅磚巷・現烤焦糖可頌鬆餅', desc: '走進改造自紅磚倉庫的寬敞咖啡廳，點一份剛出爐的焦糖可頌鬆餅與冰美式。' },
+                    { step: '第二站', name: '首爾林周邊・手作法式千層與鹽可頌', desc: '沿著首爾林公園旁的小巷散步，外帶一顆剛出爐底部焦脆的韓式鹽可頌（소금빵）。' },
+                    { step: '第三站', name: '聖水主街・創意蜂蜜藥果專賣店', desc: '造訪排隊名店挑選精緻禮盒裝的傳統蜂蜜藥果與藥果餅乾作為伴手禮。' }
+                ],
+                comboTip: '聖水洞必吃組合：焦糖可頌鬆餅（크로플）＋ 鹽可頌（소금빵）＋ 冰美式（아아）'
+            },
+            yeonnam: {
+                title: '延南洞 연남동・京義線林蔭道散步路線',
+                subtitle: '從弘大延伸出的文青綠意公園步道，聚集無數可愛到捨不得吃的胖卡龍小店',
+                duration: '建議停留：2.5 ~ 3.5 小時（地鐵弘大入口站 3 號出口出發）',
+                stops: [
+                    { step: '第一站', name: '京義線林蔭道公園・人氣胖卡龍專門店', desc: '挑選兩顆造型精緻、內餡厚實的伯爵奶茶與草莓胖卡龍，在公園長椅享受陽光。' },
+                    { step: '第二站', name: '延南洞深處・日韓系復古布丁與戚風咖啡館', desc: '鑽進安靜的住宅區紅磚小巷，尋找隱藏在二樓的昭和風焦糖布丁咖啡廳。' },
+                    { step: '第三站', name: '回程弘大商圈・黃豆粉年糕雪花冰', desc: '逛街走累了，與旅伴一起分享一碗堆滿香濃黃豆粉與切糕的牛奶雪花冰。' }
+                ],
+                comboTip: '延南洞必吃組合：厚餡胖卡龍（뚱카롱）＋ 黃豆粉雪花冰（인절미 빙수）'
+            },
+            ikseon: {
+                title: '益善洞 익선동・復古韓屋甜點巷路線',
+                subtitle: '百年韓屋聚落與現代玻璃天井設計完美融合，最適合體驗「奶奶風」傳統甜點',
+                duration: '建議停留：2.5 ~ 3 小時（地鐵鐘路三街站 4 號出口出發）',
+                stops: [
+                    { step: '第一站', name: '益善洞韓屋茶館・傳統蜂蜜藥果與雙和茶', desc: '坐在傳統木造韓屋天井下，品嚐花朵造型的蜂蜜藥果與韓式傳統茶飲。' },
+                    { step: '第二站', name: '韓屋巷弄・現烤奶油紅豆核桃燒', desc: '邊逛韓屋選物小店，邊品嚐外酥內軟、夾著厚切鹹奶油的紅豆核桃燒。' },
+                    { step: '第三站', name: '步行至廣藏市場・黑糖堅果糖餅 & 蜜打糕', desc: '順道散步至鄰近的廣藏市場，把現煎黑糖堅果糖餅與彩色蜜打糕一網打盡！' }
+                ],
+                comboTip: '益善洞必吃組合：蜂蜜藥果（약과）＋ 紅豆奶油核桃燒（호두과자）＋ 黑糖糖餅（호떡）'
+            }
+        };
+
+        // 狀態管理
+        let currentCategory = 'all';
+        let currentSearch = '';
+        let activeModalDessert = null;
+        let pocketList = JSON.parse(localStorage.getItem('seoul_sweet_pocket') || '[]');
+
+        // DOM 元素參照
+        const dessertGrid = document.getElementById('dessert-grid');
+        const emptyState = document.getElementById('empty-state');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+        // Modal 元素
+        const modal = document.getElementById('dessert-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalCollectBtn = document.getElementById('modal-collect-btn');
+
+        // Drawer 口袋清單元素
+        const pocketDrawer = document.getElementById('pocket-drawer');
+        const drawerBackdrop = document.getElementById('drawer-backdrop');
+        const drawerPanel = document.getElementById('drawer-panel');
+        const pocketListContainer = document.getElementById('pocket-list-container');
+        const pocketBadge = document.getElementById('pocket-badge');
+        const mobilePocketBadge = document.getElementById('mobile-pocket-badge');
+        const drawerCount = document.getElementById('drawer-count');
+
+        /**
+         * 顯示底部提示吐司 (取代 alert)
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        /**
+         * 渲染韓國甜點卡片網格 (真實高解析美食照片 + 分類與關鍵字搜尋)
+         */
+        function renderDessertGrid() {
+            const keyword = currentSearch.trim().toLowerCase();
+            const filtered = koreanDesserts.filter(item => {
+                const matchCategory = currentCategory === 'all' || 
+                                      item.category === currentCategory || 
+                                      item.secondaryCategory === currentCategory;
+                const matchKeyword = !keyword || 
+                                     item.name.toLowerCase().includes(keyword) ||
+                                     item.koreanName.toLowerCase().includes(keyword) ||
+                                     item.district.toLowerCase().includes(keyword) ||
+                                     item.flavor.toLowerCase().includes(keyword) ||
+                                     item.category.toLowerCase().includes(keyword);
+                return matchCategory && matchKeyword;
+            });
+
+            dessertGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                dessertGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            dessertGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const isCollected = pocketList.includes(item.id);
+                const card = document.createElement('article');
+                card.className = 'bg-oatmeal-50 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl border border-oatmeal-300/90 transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col justify-between group cursor-pointer';
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- 頂部真實美食攝影區 -->
+                        <div class="relative h-52 bg-oatmeal-200 overflow-hidden">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name} ${item.koreanName}" 
+                                loading="lazy"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.onerror=null;this.src='${FALLBACK_DESSERT_IMG}';"
+                            >
+                            <!-- 底部微漸層增加文字對比 -->
+                            <div class="absolute inset-0 photo-overlay-gradient pointer-events-none"></div>
+
+                            <!-- 分類標籤 -->
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso-900/80 backdrop-blur-xs text-oatmeal-50 text-xs font-medium">
+                                ${item.category}
+                            </span>
+
+                            <!-- 快速加入口袋清單書籤按鈕 -->
+                            <button type="button" data-collect-id="${item.id}" aria-label="收藏甜點" class="quick-collect-btn absolute top-3 right-3 w-9 h-9 rounded-full ${isCollected ? 'bg-croffle-500 text-white' : 'bg-oatmeal-50/90 text-espresso-800 hover:bg-croffle-500 hover:text-white'} flex items-center justify-center shadow-sm transition-colors">
+                                <i class="fa-solid fa-bookmark text-xs"></i>
+                            </button>
+
+                            <!-- 韓文原名與區域膠囊 -->
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="text-white font-serif font-bold text-sm drop-shadow-xs">
+                                    ${item.koreanName}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-oatmeal-50/90 text-espresso-800 text-[11px] font-medium flex items-center gap-1 shrink-0">
+                                    <i class="fa-solid fa-location-dot text-croffle-500"></i> ${item.district.split(' · ')[0]}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 卡片文字內容區 -->
+                        <div class="p-5 space-y-2.5">
+                            <h3 class="font-serif text-xl font-bold text-espresso-900 group-hover:text-croffle-600 transition-colors leading-snug">
+                                ${item.name}
+                            </h3>
+                            <p class="text-xs font-medium text-croffle-600 line-clamp-2 leading-relaxed">
+                                ${item.flavor}
+                            </p>
+                            <div class="pt-1">
+                                <span class="inline-block px-2.5 py-1 rounded-lg bg-oatmeal-200/80 text-espresso-800 text-xs">
+                                    甜度：${item.sweetness}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 底部互動提示 -->
+                    <div class="px-5 py-3.5 bg-oatmeal-100/80 border-t border-oatmeal-200 flex items-center justify-between text-xs font-medium text-espresso-600 group-hover:text-croffle-600 transition-colors">
+                        <span>點擊查看故事與飲品搭配</span>
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                `;
+
+                // 點擊卡片開啟詳細 Modal
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.quick-collect-btn')) return;
+                    openDessertModal(item);
+                });
+
+                // 綁定卡片上的快速收藏按鈕
+                const quickBtn = card.querySelector('.quick-collect-btn');
+                quickBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    togglePocketItem(item.id);
+                });
+
+                dessertGrid.appendChild(card);
+            });
+        }
+
+        /**
+         * 開啟甜點詳細介紹 Modal (載入高解析真實美食大圖)
+         */
+        function openDessertModal(item) {
+            activeModalDessert = item;
+            const modalPhoto = document.getElementById('modal-photo');
+            modalPhoto.src = item.image;
+            modalPhoto.alt = `${item.name} ${item.koreanName}`;
+            modalPhoto.onerror = function() {
+                this.onerror = null;
+                this.src = FALLBACK_DESSERT_IMG;
+            };
+
+            document.getElementById('modal-category').textContent = item.category;
+            document.getElementById('modal-korean-badge').textContent = item.koreanName;
+            document.getElementById('modal-district-text').textContent = item.district;
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-flavor').textContent = item.flavor;
+            document.getElementById('modal-sweetness').textContent = `甜度指數：${item.sweetness}`;
+            document.getElementById('modal-history').textContent = item.history;
+            document.getElementById('modal-how-to-eat').textContent = item.howToEat;
+            document.getElementById('modal-spots').textContent = item.spots;
+
+            updateModalCollectButton();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalPanel.classList.remove('scale-95');
+                modalPanel.classList.add('scale-100');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * 更新 Modal 內收藏按鈕狀態
+         */
+        function updateModalCollectButton() {
+            if (!activeModalDessert) return;
+            const isCollected = pocketList.includes(activeModalDessert.id);
+            const btnText = document.getElementById('modal-collect-text');
+            if (isCollected) {
+                modalCollectBtn.classList.remove('bg-espresso-800', 'hover:bg-croffle-500');
+                modalCollectBtn.classList.add('bg-matcha-600', 'hover:bg-matcha-500');
+                btnText.textContent = '已加入首爾口袋清單（點擊移除）';
+            } else {
+                modalCollectBtn.classList.remove('bg-matcha-600', 'hover:bg-matcha-500');
+                modalCollectBtn.classList.add('bg-espresso-800', 'hover:bg-croffle-500');
+                btnText.textContent = '加入我的首爾甜點口袋清單';
+            }
+        }
+
+        /**
+         * 關閉甜點詳細介紹 Modal
+         */
+        function closeDessertModal() {
+            modal.classList.add('opacity-0');
+            modalPanel.classList.remove('scale-100');
+            modalPanel.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        /**
+         * 渲染首爾甜點散步路線面板
+         */
+        function renderSeoulRoute(routeKey) {
+            const route = seoulRoutes[routeKey];
+            const panel = document.getElementById('route-content-panel');
+            if (!route || !panel) return;
+
+            const stopsHtml = route.stops.map((stop, idx) => `
+                <div class="relative bg-oatmeal-100 p-5 rounded-2xl border border-oatmeal-300 flex flex-col justify-between space-y-2">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-croffle-500 text-white text-xs font-bold mb-2">
+                            ${stop.step}
+                        </span>
+                        <h4 class="font-serif text-lg font-bold text-espresso-900">${stop.name}</h4>
+                        <p class="text-sm text-espresso-600 mt-1.5 leading-relaxed">${stop.desc}</p>
+                    </div>
+                    <div class="text-xs text-matcha-600 font-medium pt-2">
+                        <i class="fa-solid fa-mug-hot mr-1"></i> 散步推薦第 ${idx + 1} 站
+                    </div>
+                </div>
+            `).join('');
+
+            panel.innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-oatmeal-300 pb-5">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-espresso-900">${route.title}</h3>
+                            <p class="text-espresso-600 text-sm sm:text-base mt-1">${route.subtitle}</p>
+                        </div>
+                        <span class="inline-flex items-center px-4 py-2 rounded-xl bg-oatmeal-200 text-espresso-800 text-xs sm:text-sm font-medium self-start md:self-center">
+                            <i class="fa-regular fa-clock text-croffle-500 mr-2"></i> ${route.duration}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        ${stopsHtml}
+                    </div>
+
+                    <div class="bg-matcha-500/15 border border-matcha-500/30 rounded-2xl p-4 flex items-center space-x-3 text-espresso-900">
+                        <div class="w-9 h-9 rounded-full bg-matcha-600 text-white flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-star text-sm"></i>
+                        </div>
+                        <p class="text-sm sm:text-base font-medium">${route.comboTip}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * 切換收藏項目並同步 localStorage
+         */
+        function togglePocketItem(id) {
+            const target = koreanDesserts.find(d => d.id === id);
+            if (!target) return;
+
+            const existsIndex = pocketList.indexOf(id);
+            if (existsIndex > -1) {
+                pocketList.splice(existsIndex, 1);
+                showToast(`已將「${target.name}」移出口袋清單`);
+            } else {
+                pocketList.push(id);
+                showToast(`已將「${target.name}」加入首爾口袋清單！`);
+            }
+
+            localStorage.setItem('seoul_sweet_pocket', JSON.stringify(pocketList));
+            updatePocketUI();
+            renderDessertGrid();
+            updateModalCollectButton();
+        }
+
+        /**
+         * 更新口袋清單計數徽章與抽屜內容 (含真實食物縮圖)
+         */
+        function updatePocketUI() {
+            const count = pocketList.length;
+            pocketBadge.textContent = count;
+            mobilePocketBadge.textContent = count;
+            drawerCount.textContent = count;
+
+            if (count === 0) {
+                pocketListContainer.innerHTML = `
+                    <div class="text-center py-16 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-oatmeal-200 text-croffle-500 flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </div>
+                        <p class="font-serif text-lg font-bold text-espresso-900">口袋清單目前還是空的</p>
+                        <p class="text-xs text-espresso-600 max-w-xs mx-auto leading-relaxed">
+                            瀏覽「韓國人氣甜點圖鑑」並點擊書籤圖示，把想吃的韓國甜點存起來，還能一鍵複製帶去首爾旅遊！
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            pocketListContainer.innerHTML = pocketList.map(id => {
+                const item = koreanDesserts.find(d => d.id === id);
+                if (!item) return '';
+                return `
+                    <div class="bg-oatmeal-100 p-3.5 rounded-2xl border border-oatmeal-300 flex items-center justify-between gap-3">
+                        <div class="flex items-center space-x-3 cursor-pointer flex-1 min-w-0" onclick="openDessertModalById('${item.id}')">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name}" 
+                                class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-oatmeal-300"
+                                onerror="this.onerror=null;this.src='${FALLBACK_DESSERT_IMG}';"
+                            >
+                            <div class="min-w-0">
+                                <span class="text-[11px] text-croffle-600 font-semibold block truncate">${item.koreanName}</span>
+                                <h4 class="font-serif font-bold text-espresso-900 text-sm truncate">${item.name}</h4>
+                                <p class="text-[11px] text-espresso-600 truncate">${item.district}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="togglePocketItem('${item.id}')" aria-label="移除此項" class="p-2 rounded-xl text-espresso-600/60 hover:text-croffle-600 hover:bg-oatmeal-200 transition-colors shrink-0">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 輔助函式：從抽屜點擊項目開啟詳情
+        window.openDessertModalById = function(id) {
+            const item = koreanDesserts.find(d => d.id === id);
+            if (item) {
+                closePocketDrawer();
+                openDessertModal(item);
+            }
+        };
+
+        // 開啟與關閉口袋清單抽屜
+        function openPocketDrawer() {
+            pocketDrawer.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawerBackdrop.classList.remove('opacity-0');
+                drawerPanel.classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePocketDrawer() {
+            drawerBackdrop.classList.add('opacity-0');
+            drawerPanel.classList.add('translate-x-full');
+            setTimeout(() => {
+                pocketDrawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // 一鍵複製口袋清單行程文字 (採用相容 iFrame 的 execCommand)
+        function copyPocketListText() {
+            if (pocketList.length === 0) {
+                showToast('口袋清單目前是空的，先收藏幾款韓國甜點吧！');
+                return;
+            }
+            const lines = pocketList.map((id, idx) => {
+                const item = koreanDesserts.find(d => d.id === id);
+                return item ? `${idx + 1}. ${item.name} ${item.koreanName}（推薦地點：${item.district}）` : '';
+            }).filter(Boolean);
+
+            const copyContent = `🇰🇷 我的首爾甜時光口袋清單：\n${lines.join('\n')}\n☕ 搭配飲品：아이스 아메리카노 (冰美式)`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = copyContent;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製韓國甜點清單！可直接貼到備忘錄或 LINE');
+            } catch (err) {
+                showToast('複製失敗，請手動選取清單文字');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // 隨機抽一款韓式甜點
+        function pickRandomDessert() {
+            const randomIndex = Math.floor(Math.random() * koreanDesserts.length);
+            const chosen = koreanDesserts[randomIndex];
+            openDessertModal(chosen);
+            showToast(`오늘의 디저트！今日推薦：${chosen.name}`);
+        }
+
+        // ==================== 事件監聽綁定 ====================
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-espresso-800', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-oatmeal-50', 'text-espresso-800', 'border', 'border-oatmeal-300');
+                });
+                btn.classList.remove('bg-oatmeal-50', 'text-espresso-800', 'border', 'border-oatmeal-300');
+                btn.classList.add('bg-espresso-800', 'text-white', 'shadow-sm');
+
+                currentCategory = btn.getAttribute('data-category');
+                renderDessertGrid();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !currentSearch);
+            renderDessertGrid();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            renderDessertGrid();
+        });
+
+        resetFilterBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            filterBtns[0].click();
+        });
+
+        const routeTabs = document.querySelectorAll('.route-tab');
+        routeTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                routeTabs.forEach(t => {
+                    t.classList.remove('bg-espresso-800', 'text-white', 'shadow-md');
+                    t.classList.add('bg-oatmeal-50', 'text-espresso-800', 'border', 'border-oatmeal-300');
+                });
+                tab.classList.remove('bg-oatmeal-50', 'text-espresso-800', 'border', 'border-oatmeal-300');
+                tab.classList.add('bg-espresso-800', 'text-white', 'shadow-md');
+
+                renderSeoulRoute(tab.getAttribute('data-route'));
+            });
+        });
+
+        closeModalBtn.addEventListener('click', closeDessertModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDessertModal();
+        });
+        modalCollectBtn.addEventListener('click', () => {
+            if (activeModalDessert) {
+                togglePocketItem(activeModalDessert.id);
+            }
+        });
+
+        document.getElementById('open-drawer-btn').addEventListener('click', openPocketDrawer);
+        document.getElementById('mobile-drawer-btn').addEventListener('click', openPocketDrawer);
+        document.getElementById('close-drawer-btn').addEventListener('click', closePocketDrawer);
+        drawerBackdrop.addEventListener('click', closePocketDrawer);
+        document.getElementById('copy-pocket-btn').addEventListener('click', copyPocketListText);
+        document.getElementById('clear-pocket-btn').addEventListener('click', () => {
+            if (pocketList.length === 0) return;
+            pocketList = [];
+            localStorage.setItem('seoul_sweet_pocket', '[]');
+            updatePocketUI();
+            renderDessertGrid();
+            showToast('已清空所有收藏的韓國甜點');
+        });
+
+        document.getElementById('random-dessert-btn').addEventListener('click', pickRandomDessert);
+        document.getElementById('mobile-random-btn').addEventListener('click', pickRandomDessert);
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars', !isHidden);
+            menuIcon.classList.toggle('fa-xmark', isHidden);
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-xmark');
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!modal.classList.contains('hidden')) closeDessertModal();
+                if (!pocketDrawer.classList.contains('hidden')) closePocketDrawer();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDessertGrid();
+            renderSeoulRoute('seongsu');
+            updatePocketUI();
+        });
+    </script>
+</body>
+</html>
